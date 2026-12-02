@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -126,18 +127,15 @@
 
 <body>
 
-    <!-- HEADER -->
     <header>
         <h1>Power System Dynamics, Stability, and Control (<strong>PSDSC</strong>) Research Center</h1>
         <p>Room: 407/2, Building: ECC, King Mongkut's Institute of Technology Ladkrabang (<strong>KMITL</strong>), Bangkok 10520, Thailand</p>
     </header>
 
-    <!-- MAIN CONTENT -->
     <div class="container">
 
         <div class="back-link"><a href="index.html">← Back to Main Page</a></div>
 
-        <!-- INTRODUCTION -->
         <section class="intro">
 
             <h2>Assignment Submission Portal</h2>
@@ -147,11 +145,6 @@
             </p>
 
         </section>
-
-
-        <!-- ==========================================
-             STUDENT ASSIGNMENT SUBMISSION
-        ========================================== -->
 
         <section class="assignment-box">
 
@@ -163,7 +156,6 @@
                 assignment in PDF format.
             </p>
 
-            <!-- COURSE SELECTION -->
             <label for="course">
                 <strong>Select Course:</strong>
             </label>
@@ -184,8 +176,6 @@
                 </option>
             </select>
 
-
-            <!-- STUDENT ID -->
             <label for="studentID">
                 <strong>Student ID:</strong>
             </label>
@@ -200,8 +190,6 @@
                 required
             >
 
-
-            <!-- ASSIGNMENT NUMBER -->
             <label for="assignmentNumber">
                 <strong>Assignment Number:</strong>
             </label>
@@ -216,7 +204,6 @@
                 required
             >
 
-            <!-- FILE UPLOAD -->
             <label for="assignmentFile">
                 <strong>Upload Your Assignment (PDF only):</strong>
             </label>
@@ -233,15 +220,11 @@
                 Accepted file format: PDF only.
             </p>
 
-
-            <!-- AUTOMATIC FILE NAME PREVIEW -->
             <p class="filename-preview">
                 Filename preview:
                 <strong id="filenamePreview">Not generated</strong>
             </p>
 
-
-            <!-- SUBMIT BUTTON -->
             <button
                 type="button"
                 id="submitButton"
@@ -251,7 +234,6 @@
                 Submit Assignment
             </button>
 
-            <!-- SUBMISSION MESSAGE -->
             <p
                 id="submissionMessage"
                 class="submission-message"
@@ -260,11 +242,6 @@
             ></p>
 
         </section>
-
-
-        <!-- ==========================================
-             ASSIGNMENT FORM STYLING
-        ========================================== -->
 
         <style>
 
@@ -338,16 +315,7 @@
 
         </style>
 
-
-        <!-- ==========================================
-             ASSIGNMENT SUBMISSION JAVASCRIPT
-        ========================================== -->
-
         <script>
-
-            // ==========================================
-            // GET HTML ELEMENTS
-            // ==========================================
 
             const courseSelect =
                 document.getElementById("course");
@@ -370,11 +338,6 @@
             const submitButton =
                 document.getElementById("submitButton");
 
-
-            // ==========================================
-            // GET COURSE PREFIX
-            // ==========================================
-
             function getPrefix() {
 
                 const course = courseSelect.value;
@@ -394,13 +357,6 @@
                 return "";
 
             }
-
-
-            // ==========================================
-            // GENERATE TIMESTAMP
-            // Format: YYYYMMDD_HHMMSS
-            // Uses the student's browser local time.
-            // ==========================================
 
             function getTimestamp() {
 
@@ -431,11 +387,6 @@
                 return `${year}${month}${day}_${hours}${minutes}${seconds}`;
 
             }
-
-
-            // ==========================================
-            // GENERATE FILENAME
-            // ==========================================
 
             function getFilename(includeTimestamp = false) {
 
@@ -470,11 +421,6 @@
 
             }
 
-
-            // ==========================================
-            // UPDATE FILENAME PREVIEW
-            // ==========================================
-
             function updateFilenamePreview() {
 
                 const prefix = getPrefix();
@@ -499,9 +445,6 @@
 
             }
 
-
-            // Update preview whenever information changes
-
             courseSelect.addEventListener(
                 "change",
                 updateFilenamePreview
@@ -517,11 +460,6 @@
                 updateFilenamePreview
             );
 
-
-            // ==========================================
-            // PDF FILE VALIDATION
-            // ==========================================
-
             function isPDF(file) {
 
                 return (
@@ -530,7 +468,6 @@
                 );
 
             }
-
 
             fileInput.addEventListener("change", function () {
 
@@ -555,17 +492,10 @@
 
             });
 
-            // ==========================================
-            // SUBMIT ASSIGNMENT
-            // ==========================================
-
             async function submitAssignment() {
 
                 message.textContent = "";
                 message.style.color = "red";
-
-
-                // Get submitted information
 
                 const course = courseSelect.value;
 
@@ -577,10 +507,6 @@
 
                 const file = fileInput.files[0];
 
-                // ======================================
-                // VALIDATE COURSE
-                // ======================================
-
                 if (!course) {
 
                     message.textContent =
@@ -589,10 +515,6 @@
                     return;
 
                 }
-
-                // ======================================
-                // VALIDATE STUDENT ID
-                // ======================================
 
                 if (!studentID) {
 
@@ -612,11 +534,6 @@
 
                 }
 
-
-                // ======================================
-                // VALIDATE ASSIGNMENT NUMBER
-                // ======================================
-
                 if (
                     !assignmentNumber ||
                     !Number.isSafeInteger(Number(assignmentNumber)) ||
@@ -629,11 +546,6 @@
                     return;
 
                 }
-
-
-                // ======================================
-                // VALIDATE FILE
-                // ======================================
 
                 if (!file) {
 
@@ -655,37 +567,15 @@
 
                 }
 
-
-                // ======================================
-                // GENERATE SUBMISSION FILENAME
-                // ======================================
-
                 const filename = getFilename(true);
-
-                // ======================================
-                // DETERMINE DROPBOX DESTINATION
-                // ======================================
 
                 const destination =
                     course === "01006717"
                         ? "differential-equations"
                         : "linear-algebra";
 
-
-                // ======================================
-                // BACKEND UPLOAD CONFIGURATION
-                // ======================================
-
-                // This endpoint must be implemented on your server.
-                // Do not put Dropbox access tokens in this JavaScript.
-
                 const UPLOAD_ENDPOINT =
                      "https://pgaz-assignment-upload.tsurinkaew1.workers.dev/api/submit-assignment";
-
-
-                // ======================================
-                // PREPARE FORM DATA
-                // ======================================
 
                 const formData = new FormData();
 
@@ -704,10 +594,6 @@
 
                 formData.append("file", file, filename);
 
-                // ======================================
-                // START UPLOAD
-                // ======================================
-
                 submitButton.disabled = true;
 
                 submitButton.textContent = "Uploading...";
@@ -716,7 +602,6 @@
 
                 message.textContent =
                     "Please wait. Uploading your assignment...";
-
 
                 try {
 
@@ -728,11 +613,7 @@
                         }
                     );
 
-
-                    // Read server response
-
                     const result = await response.json();
-
 
                     if (!response.ok || !result.success) {
 
@@ -742,19 +623,10 @@
 
                     }
 
-
-                    // ==================================
-                    // SUCCESS MESSAGE
-                    // ==================================
-
                     message.style.color = "green";
 
                     message.textContent =
                         `Assignment submitted successfully! Filename: ${filename}`;
-
-                    // ==================================
-                    // CLEAR FORM AFTER SUCCESS
-                    // ==================================
 
                     courseSelect.value = "";
 
@@ -766,14 +638,9 @@
 
                     updateFilenamePreview();
 
-
                 }
 
                 catch (error) {
-
-                    // ==================================
-                    // ERROR MESSAGE
-                    // ==================================
 
                     message.style.color = "red";
 
@@ -784,10 +651,6 @@
                 }
 
                 finally {
-
-                    // ==================================
-                    // RESTORE SUBMIT BUTTON
-                    // ==================================
 
                     submitButton.disabled = false;
 

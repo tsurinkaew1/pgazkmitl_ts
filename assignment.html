@@ -179,6 +179,10 @@
                 <option value="01306010">
                     01306010 - COMPLEX ANALYSIS AND LINEAR ALGEBRA
                 </option>
+
+                <option value="01306023">
+                    01306023 - CONTROL SYSTEMS
+                </option>
             </select>
 
 
@@ -213,10 +217,9 @@
                 required
             >
 
-
             <!-- FILE UPLOAD -->
             <label for="assignmentFile">
-                <strong>Upload Your Assignment (PDF only):</strong>
+                <strong>Upload Your Assignment (.pdf only):</strong>
             </label>
 
             <input
@@ -383,6 +386,10 @@
 
                 if (course === "01306010") {
                     return "LA";
+                }
+
+                if (course === "01306023") {
+                    return "CS";
                 }
 
                 return "";
@@ -790,7 +797,7 @@
                     // ==================================
 
                     submitButton.disabled = false;
-        
+
                     submitButton.textContent =
                         "Submit Assignment";
 

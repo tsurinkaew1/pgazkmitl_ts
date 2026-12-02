@@ -556,7 +556,6 @@
 
             });
 
-
             // ==========================================
             // SUBMIT ASSIGNMENT
             // ==========================================
@@ -579,7 +578,6 @@
 
                 const file = fileInput.files[0];
 
-
                 // ======================================
                 // VALIDATE COURSE
                 // ======================================
@@ -592,7 +590,6 @@
                     return;
 
                 }
-
 
                 // ======================================
                 // VALIDATE STUDENT ID
@@ -666,7 +663,6 @@
 
                 const filename = getFilename(true);
 
-
                 // ======================================
                 // DETERMINE DROPBOX DESTINATION
                 // ======================================
@@ -708,7 +704,6 @@
                 formData.append("destination", destination);
 
                 formData.append("file", file, filename);
-
 
                 // ======================================
                 // START UPLOAD
@@ -757,7 +752,6 @@
 
                     message.textContent =
                         `Assignment submitted successfully! Filename: ${filename}`;
-
 
                     // ==================================
                     // CLEAR FORM AFTER SUCCESS

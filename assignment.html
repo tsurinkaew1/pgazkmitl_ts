@@ -314,8 +314,8 @@
         const message = document.getElementById("submissionMessage");
         const submitButton = document.getElementById("submitButton");
 
-        // Maximum permitted file size: 10 MB
-        const MAX_FILE_SIZE = 10 * 1024 * 1024;
+        // Maximum permitted file size: 20 MB
+        const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
         studentIDInput.addEventListener("input", function () {
             this.value = this.value.replace(/[^0-9]/g, "").slice(0, 8);
@@ -417,7 +417,7 @@
             if (file.size > MAX_FILE_SIZE) {
                 message.style.color = "red";
                 message.textContent =
-                    "File size must not exceed 10 MB.";
+                    "File size must not exceed 20 MB.";
                 this.value = "";
                 return;
             }
@@ -468,10 +468,10 @@
                 return;
             }
 
-            // Validate maximum file size (10 MB)
+            // Validate maximum file size (20 MB)
             if (file.size > MAX_FILE_SIZE) {
                 message.textContent =
-                    "File size must not exceed 10 MB.";
+                    "File size must not exceed 20 MB.";
                 fileInput.value = "";
                 return;
             }

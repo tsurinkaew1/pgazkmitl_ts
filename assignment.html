@@ -143,35 +143,664 @@
             <h2>Assignment Submission Portal</h2>
 
             <p>
-                Welcome to the Assignment Submission Portal of
-                the Power System Dynamics, Stability, and Control Research Center.
-            </p>
-
-            <p>
-                Students can access course assignments and submit
-                their work through this platform.
+                Welcome to the Assignment Submission Portal. Students can access course assignments and submit
+                their works of my lecture through this platform.
             </p>
 
         </section>
 
-        <!-- ASSIGNMENT INFORMATION -->
+
+        <!-- ==========================================
+             STUDENT ASSIGNMENT SUBMISSION
+        ========================================== -->
+
         <section class="assignment-box">
 
             <h3>Student Assignment Submission</h3>
 
+            <p>
+                Please select your course, enter your Student ID
+                and Assignment Number, and upload your completed
+                assignment in PDF format.
+            </p>
+
+            <!-- COURSE SELECTION -->
+            <label for="course">
+                <strong>Select Course:</strong>
+            </label>
+
+            <select id="course" name="course" required>
+                <option value="">-- Select Course --</option>
+
+                <option value="01006717">
+                    01006717 - DIFFERENTIAL EQUATIONS
+                </option>
+
+                <option value="01306010">
+                    01306010 - COMPLEX ANALYSIS AND LINEAR ALGEBRA
+                </option>
+            </select>
+
+
+            <!-- STUDENT ID -->
+            <label for="studentID">
+                <strong>Student ID:</strong>
+            </label>
+
+            <input
+                type="text"
+                id="studentID"
+                name="studentID"
+                placeholder="Enter your Student ID"
+                maxlength="20"
+                autocomplete="off"
+                required
+            >
+
+
+            <!-- ASSIGNMENT NUMBER -->
+            <label for="assignmentNumber">
+                <strong>Assignment Number:</strong>
+            </label>
+
+            <input
+                type="number"
+                id="assignmentNumber"
+                name="assignmentNumber"
+                placeholder="Enter assignment number (e.g. 1)"
+                min="1"
+                step="1"
+                required
+            >
+
+
+            <!-- FILE UPLOAD -->
+            <label for="assignmentFile">
+                <strong>Upload Your Assignment (PDF only):</strong>
+            </label>
+
+            <input
+                type="file"
+                id="assignmentFile"
+                name="assignmentFile"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <p class="file-note">
+                Accepted file format: PDF only.
+            </p>
+
+
+            <!-- AUTOMATIC FILE NAME PREVIEW -->
+            <p class="filename-preview">
+                Filename preview:
+                <strong id="filenamePreview">Not generated</strong>
+            </p>
+
+
+            <!-- SUBMIT BUTTON -->
+            <button
+                type="button"
+                id="submitButton"
+                class="btn"
+                onclick="submitAssignment()"
+            >
+                Submit Assignment
+            </button>
+
+            <!-- SUBMISSION MESSAGE -->
+            <p
+                id="submissionMessage"
+                class="submission-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
         </section>
 
+
+        <!-- ==========================================
+             ASSIGNMENT FORM STYLING
+        ========================================== -->
+
+        <style>
+
+            .assignment-box label {
+                display: block;
+                margin-top: 18px;
+                margin-bottom: 8px;
+                color: #003366;
+            }
+
+            .assignment-box select,
+            .assignment-box input[type="text"],
+            .assignment-box input[type="number"],
+            .assignment-box input[type="file"] {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+                padding: 12px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                background-color: white;
+                font-size: 15px;
+            }
+
+            .assignment-box select:focus,
+            .assignment-box input:focus {
+                outline: none;
+                border-color: #0056b3;
+            }
+
+            .file-note {
+                font-size: 13px;
+                color: #666;
+                margin-top: 8px;
+            }
+
+            .filename-preview {
+                margin-top: 15px;
+                padding: 12px;
+                background-color: #fff;
+                border-radius: 5px;
+                font-size: 14px;
+                overflow-wrap: anywhere;
+            }
+
+            .assignment-box .btn {
+                margin-top: 20px;
+                background-color: #003366;
+                color: white;
+                padding: 12px 25px;
+                border: none;
+                border-radius: 5px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+
+            .assignment-box .btn:hover {
+                background-color: #0056b3;
+            }
+
+            .assignment-box .btn:disabled {
+                background-color: #888;
+                cursor: not-allowed;
+            }
+
+            .submission-message {
+                margin-top: 15px;
+                font-weight: bold;
+                overflow-wrap: anywhere;
+            }
+
+        </style>
+
+
+        <!-- ==========================================
+             ASSIGNMENT SUBMISSION JAVASCRIPT
+        ========================================== -->
+
+        <script>
+
+            // ==========================================
+            // GET HTML ELEMENTS
+            // ==========================================
+
+            const courseSelect =
+                document.getElementById("course");
+
+            const studentIDInput =
+                document.getElementById("studentID");
+
+            const assignmentNumberInput =
+                document.getElementById("assignmentNumber");
+
+            const fileInput =
+                document.getElementById("assignmentFile");
+
+            const filenamePreview =
+                document.getElementById("filenamePreview");
+
+            const message =
+                document.getElementById("submissionMessage");
+
+            const submitButton =
+                document.getElementById("submitButton");
+
+
+            // ==========================================
+            // GET COURSE PREFIX
+            // ==========================================
+
+            function getPrefix() {
+
+                const course = courseSelect.value;
+
+                if (course === "01006717") {
+                    return "DF";
+                }
+
+                if (course === "01306010") {
+                    return "LA";
+                }
+
+                return "";
+
+            }
+
+
+            // ==========================================
+            // GENERATE TIMESTAMP
+            // Format: YYYYMMDD_HHMMSS
+            // Uses the student's browser local time.
+            // ==========================================
+
+            function getTimestamp() {
+
+                const now = new Date();
+
+                const year = now.getFullYear();
+
+                const month = String(
+                    now.getMonth() + 1
+                ).padStart(2, "0");
+
+                const day = String(
+                    now.getDate()
+                ).padStart(2, "0");
+
+                const hours = String(
+                    now.getHours()
+                ).padStart(2, "0");
+
+                const minutes = String(
+                    now.getMinutes()
+                ).padStart(2, "0");
+
+                const seconds = String(
+                    now.getSeconds()
+                ).padStart(2, "0");
+
+                return `${year}${month}${day}_${hours}${minutes}${seconds}`;
+
+            }
+
+
+            // ==========================================
+            // GENERATE FILENAME
+            // ==========================================
+
+            function getFilename(includeTimestamp = false) {
+
+                const prefix = getPrefix();
+
+                const studentID =
+                    studentIDInput.value.trim();
+
+                const assignmentNumber =
+                    assignmentNumberInput.value;
+
+                if (
+                    !prefix ||
+                    !studentID ||
+                    !assignmentNumber
+                ) {
+                    return "";
+                }
+
+                let filename =
+                    `${prefix}_${studentID}_${assignmentNumber}`;
+
+                if (includeTimestamp) {
+
+                    const timestamp = getTimestamp();
+
+                    filename += `_${timestamp}`;
+
+                }
+
+                return filename + ".pdf";
+
+            }
+
+
+            // ==========================================
+            // UPDATE FILENAME PREVIEW
+            // ==========================================
+
+            function updateFilenamePreview() {
+
+                const prefix = getPrefix();
+
+                const studentID =
+                    studentIDInput.value.trim();
+
+                const assignmentNumber =
+                    assignmentNumberInput.value;
+
+                if (!prefix || !studentID || !assignmentNumber) {
+
+                    filenamePreview.textContent =
+                        "Not generated";
+
+                    return;
+
+                }
+
+                filenamePreview.textContent =
+                    `${prefix}_${studentID}_${assignmentNumber}_[timestamp].pdf`;
+
+            }
+
+
+            // Update preview whenever information changes
+
+            courseSelect.addEventListener(
+                "change",
+                updateFilenamePreview
+            );
+
+            studentIDInput.addEventListener(
+                "input",
+                updateFilenamePreview
+            );
+
+            assignmentNumberInput.addEventListener(
+                "input",
+                updateFilenamePreview
+            );
+
+
+            // ==========================================
+            // PDF FILE VALIDATION
+            // ==========================================
+
+            function isPDF(file) {
+
+                return (
+                    file.type === "application/pdf" ||
+                    file.name.toLowerCase().endsWith(".pdf")
+                );
+
+            }
+
+
+            fileInput.addEventListener("change", function () {
+
+                message.textContent = "";
+
+                if (this.files.length === 0) {
+                    return;
+                }
+
+                const file = this.files[0];
+
+                if (!isPDF(file)) {
+
+                    message.style.color = "red";
+
+                    message.textContent =
+                        "Please upload a PDF file only.";
+
+                    this.value = "";
+
+                }
+
+            });
+
+
+            // ==========================================
+            // SUBMIT ASSIGNMENT
+            // ==========================================
+
+            async function submitAssignment() {
+
+                message.textContent = "";
+                message.style.color = "red";
+
+
+                // Get submitted information
+
+                const course = courseSelect.value;
+
+                const studentID =
+                    studentIDInput.value.trim();
+
+                const assignmentNumber =
+                    assignmentNumberInput.value;
+
+                const file = fileInput.files[0];
+
+
+                // ======================================
+                // VALIDATE COURSE
+                // ======================================
+
+                if (!course) {
+
+                    message.textContent =
+                        "Please select a course.";
+
+                    return;
+
+                }
+
+
+                // ======================================
+                // VALIDATE STUDENT ID
+                // ======================================
+
+                if (!studentID) {
+
+                    message.textContent =
+                        "Please enter your Student ID.";
+
+                    return;
+
+                }
+
+                if (!/^[A-Za-z0-9_-]{1,20}$/.test(studentID)) {
+
+                    message.textContent =
+                        "Please enter a valid Student ID.";
+
+                    return;
+
+                }
+
+
+                // ======================================
+                // VALIDATE ASSIGNMENT NUMBER
+                // ======================================
+
+                if (
+                    !assignmentNumber ||
+                    !Number.isSafeInteger(Number(assignmentNumber)) ||
+                    Number(assignmentNumber) < 1
+                ) {
+
+                    message.textContent =
+                        "Please enter a valid positive assignment number.";
+
+                    return;
+
+                }
+
+
+                // ======================================
+                // VALIDATE FILE
+                // ======================================
+
+                if (!file) {
+
+                    message.textContent =
+                        "Please upload your assignment PDF.";
+
+                    return;
+
+                }
+
+                if (!isPDF(file)) {
+
+                    message.textContent =
+                        "Only PDF files are accepted.";
+
+                    fileInput.value = "";
+
+                    return;
+
+                }
+
+
+                // ======================================
+                // GENERATE SUBMISSION FILENAME
+                // ======================================
+
+                const filename = getFilename(true);
+
+
+                // ======================================
+                // DETERMINE DROPBOX DESTINATION
+                // ======================================
+
+                const destination =
+                    course === "01006717"
+                        ? "differential-equations"
+                        : "linear-algebra";
+
+
+                // ======================================
+                // BACKEND UPLOAD CONFIGURATION
+                // ======================================
+
+                // This endpoint must be implemented on your server.
+                // Do not put Dropbox access tokens in this JavaScript.
+
+                const UPLOAD_ENDPOINT =
+                    "/api/submit-assignment";
+
+
+                // ======================================
+                // PREPARE FORM DATA
+                // ======================================
+
+                const formData = new FormData();
+
+                formData.append("course", course);
+
+                formData.append("studentID", studentID);
+
+                formData.append(
+                    "assignmentNumber",
+                    assignmentNumber
+                );
+
+                formData.append("filename", filename);
+
+                formData.append("destination", destination);
+
+                formData.append("file", file, filename);
+
+
+                // ======================================
+                // START UPLOAD
+                // ======================================
+
+                submitButton.disabled = true;
+
+                submitButton.textContent = "Uploading...";
+
+                message.style.color = "#003366";
+
+                message.textContent =
+                    "Please wait. Uploading your assignment...";
+
+
+                try {
+
+                    const response = await fetch(
+                        UPLOAD_ENDPOINT,
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+
+                    // Read server response
+
+                    const result = await response.json();
+
+
+                    if (!response.ok || !result.success) {
+
+                        throw new Error(
+                            result.message || "Upload failed."
+                        );
+
+                    }
+
+
+                    // ==================================
+                    // SUCCESS MESSAGE
+                    // ==================================
+
+                    message.style.color = "green";
+
+                    message.textContent =
+                        `Assignment submitted successfully! Filename: ${filename}`;
+
+
+                    // ==================================
+                    // CLEAR FORM AFTER SUCCESS
+                    // ==================================
+
+                    courseSelect.value = "";
+
+                    studentIDInput.value = "";
+
+                    assignmentNumberInput.value = "";
+
+                    fileInput.value = "";
+
+                    updateFilenamePreview();
+
+
+                }
+
+                catch (error) {
+
+                    // ==================================
+                    // ERROR MESSAGE
+                    // ==================================
+
+                    message.style.color = "red";
+
+                    message.textContent =
+                        error.message ||
+                        "An error occurred during submission.";
+
+                }
+
+                finally {
+
+                    // ==================================
+                    // RESTORE SUBMIT BUTTON
+                    // ==================================
+
+                    submitButton.disabled = false;
+        
+                    submitButton.textContent =
+                        "Submit Assignment";
+
+                }
+
+            }
+
+        </script>
+
     </div>
-
-    <!-- FOOTER -->
-    <footer>
-
-        <p>
-            &copy; 2026 Power System Dynamics, Stability, and Control Research Center.
-            All Rights Reserved.
-        </p>
-
-    </footer>
 
 </body>
 </html>

@@ -211,29 +211,28 @@
 
         </section>
 
-        <section class="assignment-box">
+            <section class="assignment-box">
 
-            <label for="course">
-                <strong>Select Course:</strong>
-            </label>
+                <label for="course">
+                    <strong>Select Course:</strong>
+                </label>
 
-            <select id="course" name="course" required>
-            <option value="">-- Select Course --</option>
-            <script>
-                const courses = [
-                    ["01006717", "DIFFERENTIAL EQUATIONS"],
-                    ["01306010", "COMPLEX ANALYSIS AND LINEAR ALGEBRA"],
-                    ["01306023", "CONTROL SYSTEMS"],
-                    ["01456204", "ELECTRICAL POWER SYSTEMS"],
-                    ["01026318", "ELECTRICAL POWER SYSTEM OPERATION AND CONTROL"],
-                    ["01306183", "ELECTRICAL ENGINEERING LABORATORY 3"]
-                ];
-
-                document.write(courses.map(([code, name]) =>
-                    `<option value="${code}">${code} - ${name}</option>`
-                ).join(""));
-            </script>
-        </select>
+                <select id="course" name="course" required>
+                <option value="">-- Select Course --</option>
+                <script>
+                    const courses = [
+                        ["01006717", "DIFFERENTIAL EQUATIONS"],
+                        ["01306010", "COMPLEX ANALYSIS AND LINEAR ALGEBRA"],
+                        ["01306023", "CONTROL SYSTEMS"],
+                        ["01456204", "ELECTRICAL POWER SYSTEMS"],
+                        ["01026318", "ELECTRICAL POWER SYSTEM OPERATION AND CONTROL"],
+                        ["01306183", "ELECTRICAL ENGINEERING LABORATORY 3"]
+                    ];
+                    document.write(courses.map(([code, name]) =>
+                        `<option value="${code}">${code} - ${name}</option>`
+                    ).join(""));
+                </script>
+            </select>
 
             <label for="studentID">
                 <strong>Student ID (8 digits):</strong>

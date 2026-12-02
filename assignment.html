@@ -205,17 +205,21 @@
 
             <h2>Assignment Submission Portal</h2>
 
-            <p style="text-align: left;">For those enrolled in one of my B.Eng. courses, please submit your assignments using the platform below. Please make sure to submit your work on time, as all submissions are automatically timestamped by the system. Thank you!</p>
+            <p style="text-align: left;">
+                For those enrolled in one of my B.Eng. courses, please submit your assignments using the platform below.
+                Please make sure to submit your work on time, as all submissions are automatically timestamped by the system.
+                Thank you!
+            </p>
 
         </section>
 
-            <section class="assignment-box">
+        <section class="assignment-box">
 
-                <label for="course">
-                    <strong>Select Course:</strong>
-                </label>
+            <label for="course">
+                <strong>Select Course:</strong>
+            </label>
 
-                <select id="course" name="course" required>
+            <select id="course" name="course" required>
                 <option value="">-- Select Course --</option>
                 <script>
                     const courses = [
@@ -226,6 +230,7 @@
                         ["01026318", "ELECTRICAL POWER SYSTEM OPERATION AND CONTROL"],
                         ["01306183", "ELECTRICAL ENGINEERING LABORATORY 3"]
                     ];
+
                     document.write(courses.map(([code, name]) =>
                         `<option value="${code}">${code} - ${name}</option>`
                     ).join(""));
@@ -264,7 +269,7 @@
             >
 
             <label for="assignmentFile">
-                <strong>Upload Your Assignment (PDF only):</strong>
+                <strong>Upload Your Assignment (PDF only, maximum 10 MB):</strong>
             </label>
 
             <input
@@ -301,174 +306,238 @@
     </div>
 
     <script>
-    const courseSelect = document.getElementById("course");
-    const studentIDInput = document.getElementById("studentID");
-    const assignmentNumberInput = document.getElementById("assignmentNumber");
-    const fileInput = document.getElementById("assignmentFile");
-    const filenamePreview = document.getElementById("filenamePreview");
-    const message = document.getElementById("submissionMessage");
-    const submitButton = document.getElementById("submitButton");
+        const courseSelect = document.getElementById("course");
+        const studentIDInput = document.getElementById("studentID");
+        const assignmentNumberInput = document.getElementById("assignmentNumber");
+        const fileInput = document.getElementById("assignmentFile");
+        const filenamePreview = document.getElementById("filenamePreview");
+        const message = document.getElementById("submissionMessage");
+        const submitButton = document.getElementById("submitButton");
 
-    studentIDInput.addEventListener("input", function () {
-        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 8);
-        updateFilenamePreview();
-    });
+        // Maximum permitted file size: 10 MB
+        const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
-    assignmentNumberInput.addEventListener("input", function () {
-        this.value = this.value.slice(0, 3);
-        updateFilenamePreview();
-    });
-
-    function getPrefix() {
-        const prefixes = {
-            "01006717": "DF",
-            "01306010": "LA",
-            "01306023": "CS",
-            "01456204": "EPS",
-            "01026318": "EOC",
-            "01306183": "EL3"
-        };
-        return prefixes[courseSelect.value] || "";
-    }
-
-    function getTimestamp() {
-        const now = new Date();
-        const year = now.getFullYear();
-        const month = String(now.getMonth() + 1).padStart(2, "0");
-        const day = String(now.getDate()).padStart(2, "0");
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        const seconds = String(now.getSeconds()).padStart(2, "0");
-        return `${year}${month}${day}_${hours}${minutes}${seconds}`;
-    }
-
-    function getFilename(includeTimestamp = false) {
-        const prefix = getPrefix();
-        const studentID = studentIDInput.value.trim();
-        const assignmentNumber = assignmentNumberInput.value;
-
-        if (!prefix || !/^[0-9]{8}$/.test(studentID) ||
-            !/^[0-9]{1,3}$/.test(assignmentNumber) ||
-            Number(assignmentNumber) < 1 || Number(assignmentNumber) > 999) return "";
-
-        let filename = `${prefix}_${studentID}_${assignmentNumber}`;
-        if (includeTimestamp) filename += `_${getTimestamp()}`;
-        return filename + ".pdf";
-    }
-
-    function updateFilenamePreview() {
-        const prefix = getPrefix();
-        const studentID = studentIDInput.value.trim();
-        const assignmentNumber = assignmentNumberInput.value;
-
-        if (!prefix || !/^[0-9]{8}$/.test(studentID) ||
-            !/^[0-9]{1,3}$/.test(assignmentNumber) ||
-            Number(assignmentNumber) < 1 || Number(assignmentNumber) > 999) {
-            filenamePreview.textContent = "Not generated";
-            return;
-        }
-
-        filenamePreview.textContent = `${prefix}_${studentID}_${assignmentNumber}_[timestamp].pdf`;
-    }
-
-    courseSelect.addEventListener("change", updateFilenamePreview);
-
-    function isPDF(file) {
-        return file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-    }
-
-    fileInput.addEventListener("change", function () {
-        message.textContent = "";
-        if (this.files.length === 0) return;
-
-        if (!isPDF(this.files[0])) {
-            message.style.color = "red";
-            message.textContent = "Please upload a PDF file only.";
-            this.value = "";
-        }
-    });
-
-    async function submitAssignment() {
-        message.textContent = "";
-        message.style.color = "red";
-
-        const course = courseSelect.value;
-        const studentID = studentIDInput.value.trim();
-        const assignmentNumber = assignmentNumberInput.value;
-        const file = fileInput.files[0];
-
-        if (!course) {
-            message.textContent = "Please select a course.";
-            return;
-        }
-
-        if (!/^[0-9]{8}$/.test(studentID)) {
-            message.textContent = "Student ID must contain exactly 8 digits.";
-            studentIDInput.focus();
-            return;
-        }
-
-        if (!/^[0-9]{1,3}$/.test(assignmentNumber) ||
-            Number(assignmentNumber) < 1 || Number(assignmentNumber) > 999) {
-            message.textContent = "Assignment Number must be between 1 and 999.";
-            assignmentNumberInput.focus();
-            return;
-        }
-
-        if (!file) {
-            message.textContent = "Please upload your assignment PDF.";
-            return;
-        }
-
-        if (!isPDF(file)) {
-            message.textContent = "Only PDF files are accepted.";
-            fileInput.value = "";
-            return;
-        }
-
-        const filename = getFilename(true);
-        const destination = course === "01006717" ? "differential-equations" : "linear-algebra";
-        const UPLOAD_ENDPOINT = "https://pgaz-assignment-upload.tsurinkaew1.workers.dev/api/submit-assignment";
-        const formData = new FormData();
-
-        formData.append("course", course);
-        formData.append("studentID", studentID);
-        formData.append("assignmentNumber", assignmentNumber);
-        formData.append("filename", filename);
-        formData.append("destination", destination);
-        formData.append("file", file, filename);
-
-        submitButton.disabled = true;
-        submitButton.textContent = "Uploading...";
-        message.style.color = "#003366";
-        message.textContent = "Please wait. Uploading your assignment...";
-
-        try {
-            const response = await fetch(UPLOAD_ENDPOINT, {
-                method: "POST",
-                body: formData
-            });
-
-            const result = await response.json();
-            if (!response.ok || !result.success) throw new Error(result.message || "Upload failed.");
-
-            message.style.color = "green";
-            message.textContent = `Assignment submitted successfully! Filename: ${filename}`;
-
-            courseSelect.value = "";
-            studentIDInput.value = "";
-            assignmentNumberInput.value = "";
-            fileInput.value = "";
+        studentIDInput.addEventListener("input", function () {
+            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 8);
             updateFilenamePreview();
+        });
 
-        } catch (error) {
-            message.style.color = "red";
-            message.textContent = error.message || "An error occurred during submission.";
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Submit Assignment";
+        assignmentNumberInput.addEventListener("input", function () {
+            this.value = this.value.slice(0, 3);
+            updateFilenamePreview();
+        });
+
+        function getPrefix() {
+            const prefixes = {
+                "01006717": "DF",
+                "01306010": "LA",
+                "01306023": "CS",
+                "01456204": "EPS",
+                "01026318": "EOC",
+                "01306183": "EL3"
+            };
+
+            return prefixes[courseSelect.value] || "";
         }
-    }
+
+        function getTimestamp() {
+            const now = new Date();
+
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            const hours = String(now.getHours()).padStart(2, "0");
+            const minutes = String(now.getMinutes()).padStart(2, "0");
+            const seconds = String(now.getSeconds()).padStart(2, "0");
+
+            return `${year}${month}${day}_${hours}${minutes}${seconds}`;
+        }
+
+        function getFilename(includeTimestamp = false) {
+            const prefix = getPrefix();
+            const studentID = studentIDInput.value.trim();
+            const assignmentNumber = assignmentNumberInput.value;
+
+            if (!prefix || !/^[0-9]{8}$/.test(studentID) ||
+                !/^[0-9]{1,3}$/.test(assignmentNumber) ||
+                Number(assignmentNumber) < 1 ||
+                Number(assignmentNumber) > 999) {
+                return "";
+            }
+
+            let filename = `${prefix}_${studentID}_${assignmentNumber}`;
+
+            if (includeTimestamp) {
+                filename += `_${getTimestamp()}`;
+            }
+
+            return filename + ".pdf";
+        }
+
+        function updateFilenamePreview() {
+            const prefix = getPrefix();
+            const studentID = studentIDInput.value.trim();
+            const assignmentNumber = assignmentNumberInput.value;
+
+            if (!prefix || !/^[0-9]{8}$/.test(studentID) ||
+                !/^[0-9]{1,3}$/.test(assignmentNumber) ||
+                Number(assignmentNumber) < 1 ||
+                Number(assignmentNumber) > 999) {
+
+                filenamePreview.textContent = "Not generated";
+                return;
+            }
+
+            filenamePreview.textContent =
+                `${prefix}_${studentID}_${assignmentNumber}_[timestamp].pdf`;
+        }
+
+        courseSelect.addEventListener("change", updateFilenamePreview);
+
+        function isPDF(file) {
+            return file.type === "application/pdf" ||
+                file.name.toLowerCase().endsWith(".pdf");
+        }
+
+        // Validate file type and file size when a file is selected
+        fileInput.addEventListener("change", function () {
+            message.textContent = "";
+
+            if (this.files.length === 0) return;
+
+            const file = this.files[0];
+
+            if (!isPDF(file)) {
+                message.style.color = "red";
+                message.textContent = "Please upload a PDF file only.";
+                this.value = "";
+                return;
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+                message.style.color = "red";
+                message.textContent =
+                    "File size must not exceed 10 MB.";
+                this.value = "";
+                return;
+            }
+        });
+
+        async function submitAssignment() {
+            message.textContent = "";
+            message.style.color = "red";
+
+            const course = courseSelect.value;
+            const studentID = studentIDInput.value.trim();
+            const assignmentNumber = assignmentNumberInput.value;
+            const file = fileInput.files[0];
+
+            if (!course) {
+                message.textContent = "Please select a course.";
+                return;
+            }
+
+            if (!/^[0-9]{8}$/.test(studentID)) {
+                message.textContent =
+                    "Student ID must contain exactly 8 digits.";
+                studentIDInput.focus();
+                return;
+            }
+
+            if (!/^[0-9]{1,3}$/.test(assignmentNumber) ||
+                Number(assignmentNumber) < 1 ||
+                Number(assignmentNumber) > 999) {
+
+                message.textContent =
+                    "Assignment Number must be between 1 and 999.";
+                assignmentNumberInput.focus();
+                return;
+            }
+
+            if (!file) {
+                message.textContent =
+                    "Please upload your assignment PDF.";
+                return;
+            }
+
+            // Validate PDF file type
+            if (!isPDF(file)) {
+                message.textContent =
+                    "Only PDF files are accepted.";
+                fileInput.value = "";
+                return;
+            }
+
+            // Validate maximum file size (10 MB)
+            if (file.size > MAX_FILE_SIZE) {
+                message.textContent =
+                    "File size must not exceed 10 MB.";
+                fileInput.value = "";
+                return;
+            }
+
+            const filename = getFilename(true);
+
+            const destination = course === "01006717"
+                ? "differential-equations"
+                : "linear-algebra";
+
+            const UPLOAD_ENDPOINT =
+                "https://pgaz-assignment-upload.tsurinkaew1.workers.dev/api/submit-assignment";
+
+            const formData = new FormData();
+
+            formData.append("course", course);
+            formData.append("studentID", studentID);
+            formData.append("assignmentNumber", assignmentNumber);
+            formData.append("filename", filename);
+            formData.append("destination", destination);
+            formData.append("file", file, filename);
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Uploading...";
+
+            message.style.color = "#003366";
+            message.textContent =
+                "Please wait. Uploading your assignment...";
+
+            try {
+                const response = await fetch(UPLOAD_ENDPOINT, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || "Upload failed."
+                    );
+                }
+
+                message.style.color = "green";
+                message.textContent =
+                    `Assignment submitted successfully! Filename: ${filename}`;
+
+                // Reset form after successful submission
+                courseSelect.value = "";
+                studentIDInput.value = "";
+                assignmentNumberInput.value = "";
+                fileInput.value = "";
+
+                updateFilenamePreview();
+
+            } catch (error) {
+                message.style.color = "red";
+                message.textContent =
+                    error.message ||
+                    "An error occurred during submission.";
+
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Assignment";
+            }
+        }
     </script>
 
 </body>

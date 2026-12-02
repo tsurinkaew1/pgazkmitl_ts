@@ -218,32 +218,22 @@
             </label>
 
             <select id="course" name="course" required>
-                <option value="">-- Select Course --</option>
+            <option value="">-- Select Course --</option>
+            <script>
+                const courses = [
+                    ["01006717", "DIFFERENTIAL EQUATIONS"],
+                    ["01306010", "COMPLEX ANALYSIS AND LINEAR ALGEBRA"],
+                    ["01306023", "CONTROL SYSTEMS"],
+                    ["01456204", "ELECTRICAL POWER SYSTEMS"],
+                    ["01026318", "ELECTRICAL POWER SYSTEM OPERATION AND CONTROL"],
+                    ["01306183", "ELECTRICAL ENGINEERING LABORATORY 3"]
+                ];
 
-                <option value="01006717">
-                    01006717 - DIFFERENTIAL EQUATIONS
-                </option>
-
-                <option value="01306010">
-                    01306010 - COMPLEX ANALYSIS AND LINEAR ALGEBRA
-                </option>
-
-                <option value="01306023">
-                    01306023 - CONTROL SYSTEMS
-                </option>
-
-                <option value="01456204">
-                    01456204 - ELECTRICAL POWER SYSTEMS
-                </option>
-
-                <option value="01026318">
-                    01026318 - ELECTRICAL POWER SYSTEM OPERATION AND CONTROL
-                </option>
-
-                <option value="01306183">
-                    01306183 - ELECTRICAL ENGINEERING LABORATORY 3
-                </option>
-            </select>
+                document.write(courses.map(([code, name]) =>
+                    `<option value="${code}">${code} - ${name}</option>`
+                ).join(""));
+            </script>
+        </select>
 
             <label for="studentID">
                 <strong>Student ID (8 digits):</strong>

@@ -69,16 +69,14 @@
 
     <button onclick="copyBibTeX()">Copy BibTeX</button>
 
-    <a href="citation.bib" download>
-        <button type="button">Download BibTeX</button>
-    </a>
-
     <script>
         function copyBibTeX() {
             const bibtex = document.getElementById("bibtex").innerText;
 
             navigator.clipboard.writeText(bibtex).then(() => {
-                alert("BibTeX citation copied!");
+                alert("BibTeX copied to clipboard!");
+            }).catch(err => {
+                console.error("Failed to copy:", err);
             });
         }
     </script>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citing PGAz</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        pre {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        a {
+            color: #3776ab;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Citing PGAz</h1>
+
+    <p>
+        If you use PGAz in your research, academic publications,
+        or other scholarly work, please cite the following publication:
+    </p>
+
+    <h2>BibTeX</h2>
+
+    <pre id="bibtex">@article{jaingeawkum_toolbox,
+    title     = {An Open-Source Toolbox for Future Grid Analysis},
+    author    = {Jaingeawkum, Sorasak and
+                 Surinkaew, Tossaporn and
+                 Ngamroo, Issarachai},
+    journal   = {Electric Power Systems Research},
+    volume    = {XX},
+    number    = {XX},
+    pages     = {XX},
+    year      = {2026},
+    publisher = {Elsevier}
+}</pre>
+
+    <button onclick="copyBibTeX()">Copy BibTeX</button>
+
+    <a href="citation.bib" download>
+        <button type="button">Download BibTeX</button>
+    </a>
+
+    <script>
+        function copyBibTeX() {
+            const bibtex = document.getElementById("bibtex").innerText;
+
+            navigator.clipboard.writeText(bibtex).then(() => {
+                alert("BibTeX citation copied!");
+            });
+        }
+    </script>
+
+</body>
+</html>

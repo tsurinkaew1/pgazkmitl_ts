@@ -1,133 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team Activity</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f4f8;
-            margin: 0;
-            padding: 0;
-            font-size: 11pt;
-        }
-
-        header {
-            background-color: #003366;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .container {
-            max-width: 1250px;
-            margin: 30px auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            color: #003366;
-            text-align: center;
-            margin-bottom: 30px;
-            width: 100%;
-            padding: 0 20px;
-            box-sizing: border-box;
-        }
-
-        .colored-text {
-            color: #003366;
-            display: block;
-            font-size: 2em;
-        }
-
-        .team-activity {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 50px;
-        }
-
-        .activity-item {
-            background-color: #ffffff;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            padding: 15px;
-            width: 50%;
-            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .activity-item h2 {
-            color: #003366;
-            margin-bottom: 10px;
-        }
-
-        .activity-item p {
-            color: #666;
-            margin-bottom: 10px;
-        }
-
-        .activity-item .date {
-            font-weight: bold;
-            color: #003366;
-        }
-
-        .activity-item .highlight {
-            color: #ff6600; /* Highlight color */
-        }
-
-        .activity-item ul {
-            padding-left: 20px;
-            margin-top: 10px;
-        }
-
-        figure {
-            margin-top: 20px;
-            text-align: center;
-        }
-
-        .image-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr); /* 4 equal-width columns */
-            grid-gap: 40px; /* Space between images */
-            justify-items: center; /* Center images in each grid cell */
-            margin-top: 20px;
-        }
-
-        .grid-img {
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-            cursor: pointer;
-            transition: transform 0.25s ease;
-        }
-
-        .grid-img:hover {
-            transform: scale(1.4);
-        }
-
-        figure {
-            margin: 0;
-        }
-
-        footer {
-            background-color: #003366;
-            color: #fff;
-            text-align: center;
-            padding: 15px 0;
-            margin-top: 30px;
-        }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; margin: 0; padding: 0; font-size: 11pt; }
+        header { background-color: #003366; color: white; padding: 20px; text-align: center; }
+        .container { max-width: 1250px; margin: 30px auto; padding: 20px; background-color: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        h1 { color: #003366; text-align: center; margin-bottom: 30px; width: 100%; padding: 0 20px; box-sizing: border-box; }
+        .colored-text { color: #003366; display: block; font-size: 2em; }
+        .team-activity { display: flex; flex-direction: column; align-items: center; margin-bottom: 50px; }
+        .activity-item { background-color: #ffffff; border-radius: 8px; margin-bottom: 20px; padding: 15px; width: 50%; box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); }
+        .activity-item h2 { color: #003366; margin-bottom: 10px; }
+        .activity-item p { color: #666; margin-bottom: 10px; }
+        .activity-item .date { font-weight: bold; color: #003366; }
+        .activity-item .highlight { color: #ff6600; /* Highlight color */ }
+        .activity-item ul { padding-left: 20px; margin-top: 10px; }
+        figure { margin-top: 20px; text-align: center; }
+        .image-container { display: grid; grid-template-columns: repeat(4, 1fr); /* 4 equal-width columns */ grid-gap: 40px; /* Space between images */ justify-items: center; /* Center images in each grid cell */ margin-top: 20px; }
+        .grid-img { width: 100%; height: auto; max-width: 100%; cursor: pointer; transition: transform 0.25s ease; }
+        .grid-img:hover { transform: scale(1.4); }
+        figure { margin: 0; }
+        footer { background-color: #003366; color: #fff; text-align: center; padding: 15px 0; margin-top: 30px; }
 
         /* Ensure long text fits and wraps within the container */
-        .activity-item p {
-            word-wrap: break-word;
-            word-break: break-all;
-            width: 100%;
-            box-sizing: border-box;
-        }
+        .activity-item p { word-wrap: break-word; word-break: break-all; width: 100%; box-sizing: border-box; }
     </style>
 </head>
 

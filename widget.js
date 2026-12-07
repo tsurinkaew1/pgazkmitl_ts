@@ -152,7 +152,7 @@
     /* Desktop map size */
     #vc-world-map {
       display: block;
-      width: 180%;
+      width: 150%;
       max-width: none;
       height: auto;
       aspect-ratio: 2 / 1;

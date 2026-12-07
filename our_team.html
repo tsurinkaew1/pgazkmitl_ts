@@ -1,61 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Team | PSDSC Research Center</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { background: #f0f4f8; color: #333; line-height: 1.5; }
-        header { background: #003366; color: white; padding: 20px; text-align: center; }
-        header h1 { font-size: 2em; margin-bottom: 12px; }
-        header p { margin: 4px 0; }
-        .container { width: calc(100% - 40px); max-width: 1300px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px #0000001a; }
-        h2 { color: darkblue; margin: 20px 0 15px; }
-        .back-link { margin: 10px 0 20px; }
-        .back-link a, .team-member-info a { color: blue; text-decoration: none; }
-        .back-link a:hover, .team-member-info a:hover { text-decoration: underline; }
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #f0f4f8; color: #333; line-height: 1.5; }
+    header { background: #003366; color: white; padding: 20px; text-align: center; }
+    header h1 { font-size: 2em; margin-bottom: 12px; }
+    header p { margin: 4px 0; }
+    .container { width: calc(100% - 40px); max-width: 1300px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px #0000001a; }
+    h2 { color: darkblue; margin: 20px 0 15px; }
+    .back-link { margin: 10px 0 20px; }
+    .back-link a, .team-member-info a { color: blue; text-decoration: none; }
+    .back-link a:hover, .team-member-info a:hover { text-decoration: underline; }
 
-        /* Leadership: vertical layout */
-        .advisor-info { width: 100%; }
-        .advisor-info .team-member { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding: 20px; margin-bottom: 20px; background: #f0f4f8; border-radius: 8px; }
-        .advisor-info img { width: 150px; height: 170px; border-radius: 8px; object-fit: cover; }
-        .advisor-info .team-member-info { width: 100%; text-align: center; }
-        .advisor-info .team-member-info p { margin: 5px 0; }
-        .role { color: blue; font-weight: bold; }
+    /* Leadership: 1 x 2 horizontal grid */
+    .advisor-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; margin-bottom: 20px; }
+    .advisor-info .team-member { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; min-width: 0; padding: 12px; background: #f0f4f8; border-radius: 8px; text-align: left; }
+    .advisor-info img { width: 110px; height: 130px; flex-shrink: 0; border-radius: 8px; object-fit: cover; margin: 0; }
+    .advisor-info .team-member-info { flex: 1; min-width: 0; text-align: left; }
+    .advisor-info .team-member-info p { margin: 4px 0; font-size: 0.9em; }
+    .advisor-info .team-member-info a { display: inline-block; margin-top: 4px; font-size: 0.9em; }
+    .role { color: blue; font-weight: bold; }
 
-        /* Student Grid */
-        .sub-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; margin: 10px 0 25px; }
-        .team-member { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
-        .team-member img { width: 110px; height: 130px; margin-bottom: 10px; border-radius: 8px; object-fit: cover; }
-        .team-member-info { width: 100%; }
-        .team-member-info p { margin: 8px 0; }
+    /* Student Grid */
+    .sub-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; margin: 10px 0 25px; }
+    .team-member { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+    .team-member img { width: 110px; height: 130px; margin-bottom: 10px; border-radius: 8px; object-fit: cover; }
+    .team-member-info { width: 100%; }
+    .team-member-info p { margin: 8px 0; }
 
-        /* M.Eng. Student Cards */
-        .meng-team .team-member { padding: 18px; background: #f0f4f8; border-radius: 8px; text-align: left; }
-        .meng-team .team-member-info, .meng-team .team-member-info p { width: 100%; text-align: left; }
+    /* M.Eng. Student Cards */
+    .meng-team .team-member { padding: 18px; background: #f0f4f8; border-radius: 8px; text-align: left; }
+    .meng-team .team-member-info, .meng-team .team-member-info p { width: 100%; text-align: left; }
 
-        /* B.Eng. scrolling section */
-        .vertical-scroll-container { max-height: 570px; overflow-y: auto; padding: 10px; border: 1px solid #ccc; }
-        .vertical-scroll-container h1 { color: blue; margin: 15px 0; }
+    /* B.Eng. scrolling section */
+    .vertical-scroll-container { max-height: 570px; overflow-y: auto; padding: 10px; border: 1px solid #ccc; }
+    .vertical-scroll-container h1 { color: blue; margin: 15px 0; }
 
-        /* Partnerships */
-        .partnerships { margin-top: 0px; padding-left: 25px; }
-        .partnerships li { margin-bottom: 0px; }
+    /* Partnerships */
+    .partnerships { margin-top: 0px; padding-left: 25px; }
+    .partnerships li { margin-bottom: 0px; }
 
-        @media (max-width: 900px) {
-            .sub-team { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 550px) {
-            .container { width: calc(100% - 16px); margin: 8px auto; padding: 12px; }
-            header h1 { font-size: 1.5em; }
-            header p { font-size: 0.9em; }
-            .advisor-info img { width: 130px; height: 150px; }
-            .sub-team { grid-template-columns: repeat(2, 1fr); gap: 15px; }
-            .team-member img { width: 100px; height: 120px; }
-        }
-    </style>
+    @media (max-width: 900px) {
+        .advisor-info { grid-template-columns: 1fr; }
+        .sub-team { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 550px) {
+        .container { width: calc(100% - 16px); margin: 8px auto; padding: 12px; }
+        header h1 { font-size: 1.5em; }
+        header p { font-size: 0.9em; }
+        .advisor-info { grid-template-columns: 1fr; gap: 10px; }
+        .advisor-info .team-member { gap: 10px; padding: 10px; }
+        .advisor-info img { width: 90px; height: 110px; }
+        .advisor-info .team-member-info p { font-size: 0.85em; }
+        .sub-team { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .team-member img { width: 100px; height: 120px; }
+    }
+</style>
 </head>
 
 <body>
@@ -68,6 +75,7 @@
 <main class="container">
 
     <!-- Research Center Leadership -->
+    <h2>Research Center Leadership</h2>
     <div class="advisor-info">
         <div class="team-member">
             <img src="./Figure/Issarachai.jpg" alt="Prof. Issarachai Ngamroo">

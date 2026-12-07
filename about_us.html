@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Power Grid Analyzer (PGAz) - Software Update and Download Page">
     <meta name="google-site-verification" content="aue4GYJAIuLacglZTNvulmQuEE_T-xnB9AiPggv7ruk" />
+
     <title>Power System Dynamics, Stability, and Control Research Center</title>
+
     <style>
         * {
             margin: 0;
@@ -65,35 +68,29 @@
         }
 
         section {
-            margin-bottom: 30px;
+            margin-bottom: 35px;
         }
 
         h2 {
-            color: blue;
-            margin-bottom: 15px;
+            color: #003366;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #dce5ef;
+        }
+
+        h3 {
+            color: #003366;
+            margin-bottom: 10px;
         }
 
         p {
             margin-bottom: 15px;
         }
 
-        .btn {
-            background-color: #007BFF;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 16px;
-            text-align: center;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            display: inline-block;
-            transition: background-color 0.3s, transform 0.2s;
-            }
+        /* Buttons */
 
-        /* Base button style */
         .btn {
-            background-color: #003366; /* Dark blue */
+            background-color: #003366;
             color: white;
             padding: 10px 20px;
             border-radius: 5px;
@@ -101,16 +98,125 @@
             border: none;
             cursor: pointer;
             transition: background-color 0.3s ease, transform 0.2s ease;
-            text-decoration: none; /* For <a> elements */
+            text-decoration: none;
             display: inline-block;
             text-align: center;
         }
 
-        /* Hover effect */
         .btn:hover {
             background-color: #0056b3;
             transform: scale(1.05);
         }
+
+        .btn.disabled {
+            pointer-events: none;
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        /* Research Areas */
+
+        .research-intro {
+            font-size: 1.05em;
+            margin-bottom: 22px;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .research-card {
+            background-color: #f0f4f8;
+            padding: 25px;
+        }
+
+        .research-number {
+            color: #003366;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .research-card h3 {
+            color: #003366;
+            font-size: 1.12em;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .research-card p {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Research Software */
+
+        .software {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .software-item {
+            background-color: #f0f4f8;
+            padding: 25px;
+        }
+
+        .software-item h3 {
+            color: #003366;
+            margin-bottom: 12px;
+        }
+
+        .software-item p {
+            margin-bottom: 0;
+        }
+
+        .software-link {
+            margin-top: 20px;
+        }
+
+        .software-link a {
+            color: #0056b3;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .software-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Research Leadership */
+
+        .profile {
+            background-color: #f0f4f8;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .profile h3 {
+            color: #003366;
+            font-size: 1.25em;
+            margin-bottom: 12px;
+        }
+
+        .profile p {
+            margin-bottom: 12px;
+        }
+
+        .profile a {
+            color: #0056b3;
+            text-decoration: none;
+        }
+
+        .profile a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
 
         footer {
             background-color: #003366;
@@ -120,8 +226,14 @@
             margin-top: 30px;
         }
 
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* Contact Form */
+
         .contact-form {
-            background: #fff;
+            background-color: #fff;
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -151,7 +263,6 @@
             background-color: #45a049;
         }
 
-        /* Flexbox container for Subscriptions and Contact Us */
         .contact-subscription {
             display: flex;
             justify-content: space-between;
@@ -162,54 +273,85 @@
             flex: 1;
         }
 
-        .btn.disabled {
-                pointer-events: none; /* Disable clicking */
-                opacity: 0.5;         /* Make it look inactive */
-                cursor: default;      /* Change cursor */
-         }
+        /* Responsive Design */
+
+        @media screen and (max-width: 900px) {
+            .research-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
         @media screen and (max-width: 768px) {
-        .container {
-            padding: 10px;
+            header h1 {
+                font-size: 1.8em;
+                padding: 0 10px;
+            }
+
+            header p {
+                padding: 0 15px;
+            }
+
+            nav a {
+                font-size: 1em;
+                margin: 5px 8px;
+            }
+
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            .research-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .software {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                width: 100%;
+            }
+
+            .contact-subscription {
+                flex-direction: column;
+            }
+
+            .research-card,
+            .software-item,
+            .profile {
+                padding: 18px;
+            }
         }
-        #About PGAz h2 {
-            font-size: 24px;
-            text-align: center;
+
+        @media screen and (max-width: 550px) {
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
         }
-        /* Make images and text stack on smaller screens */
-        .container > div {
-            flex: 1 100%;  /* Make each section take full width */
-            max-width: 100%;
-            margin-bottom: 20px;
-        }
-        /* Ensure images do not overflow */
-        img {
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-        }
-        }
+
     </style>
 
     <script>
-        <script>
-            function showPopup() {
-                document.getElementById('popup').style.display = 'block';
-                document.getElementById('popup-overlay').style.display = 'block';
-            }
+        function showPopup() {
+            document.getElementById('popup').style.display = 'block';
+            document.getElementById('popup-overlay').style.display = 'block';
+        }
 
-            function closePopup() {
-                document.getElementById('popup').style.display = 'none';
-                document.getElementById('popup-overlay').style.display = 'none';
-            }
-        </script>
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('popup-overlay').style.display = 'none';
+        }
     </script>
+
 </head>
 
 <body>
 
     <header>
         <h1>Power System Dynamics, Stability, and Control (PSDSC) Research Center</h1>
+
         <p>
             Room: 407/2, Building: ECC, King Mongkut's Institute of Technology Ladkrabang
             (<strong>KMITL</strong>), Bangkok 10520, Thailand
@@ -227,6 +369,8 @@
     </nav>
 
     <div class="container">
+
+        <!-- About PSDSC Research Center -->
 
         <section>
             <h2>About PSDSC Research Center</h2>
@@ -249,85 +393,93 @@
             </p>
         </section>
 
+
+        <!-- Research Areas -->
+
         <section>
             <h2>Research Areas</h2>
+
+            <p class="research-intro">
+                Our research interests primarily focus on, but are not limited to,
+                the following areas:
+            </p>
 
             <div class="research-grid">
 
                 <div class="research-card">
-                    <h3>Power System Dynamics, Stability, and Control</h3>
+                    <div class="research-number">RESEARCH AREA 01</div>
+
+                    <h3>Power System Stability and Control</h3>
+
                     <p>
-                        Investigation of power system dynamic behavior, oscillation
-                        analysis, damping control, frequency stability, and voltage
-                        stability in modern electrical networks.
+                        Small-signal stability, oscillation analysis,
+                        and frequency regulation.
                     </p>
                 </div>
 
+
                 <div class="research-card">
-                    <h3>Future Power Grid Stability</h3>
+                    <div class="research-number">RESEARCH AREA 02</div>
+
+                    <h3>Inverter-Based Resources and Forming/Following Technologies</h3>
+
                     <p>
-                        Stability analysis and enhancement of future power systems
-                        with high penetration of renewable energy and inverter-based
-                        resources, including low-inertia and zero-inertia power grids.
+                        Grid-forming/following converters, renewable integration,
+                        and HVDC/MTDC systems.
                     </p>
                 </div>
 
+
                 <div class="research-card">
-                    <h3>Grid-Forming and Grid-Following Converters</h3>
+                    <div class="research-number">RESEARCH AREA 03</div>
+
+                    <h3>Microgrids and Distributed Energy Resources</h3>
+
                     <p>
-                        Modeling, analysis, and intelligent control of grid-forming
-                        and grid-following converters for renewable energy integration
-                        and microgrid stability enhancement.
+                        Microgrid operation, renewable integration,
+                        and energy management.
                     </p>
                 </div>
 
+
                 <div class="research-card">
-                    <h3>Microgrid Control and Stability</h3>
+                    <div class="research-number">RESEARCH AREA 04</div>
+
+                    <h3>Artificial Intelligence and Data-Driven Control</h3>
+
                     <p>
-                        Advanced control strategies for microgrids, including
-                        distributed energy resources, controllable loads, energy
-                        storage systems, and coordinated control.
+                        Machine learning, intelligent control,
+                        and data-driven optimization.
                     </p>
                 </div>
 
+
                 <div class="research-card">
-                    <h3>Intelligent and Data-Driven Control</h3>
+                    <div class="research-number">RESEARCH AREA 05</div>
+
+                    <h3>Smart Grid Resilience and Cybersecurity</h3>
+
                     <p>
-                        Application of artificial intelligence, machine learning,
-                        neural networks, and data-driven techniques for power system
-                        monitoring, analysis, and control.
+                        Cybersecurity, resilient control,
+                        and communication-aware monitoring.
                     </p>
                 </div>
 
-                <div class="research-card">
-                    <h3>Power System Modeling and Computation</h3>
-                    <p>
-                        Development of mathematical models, numerical algorithms,
-                        computational methods, and scripting techniques for
-                        advanced power system analysis.
-                    </p>
-                </div>
 
                 <div class="research-card">
-                    <h3>Power System Cybersecurity and Resilience</h3>
-                    <p>
-                        Investigation of the effects of communication uncertainties
-                        and cyber threats on power system operation, stability,
-                        and control.
-                    </p>
-                </div>
+                    <div class="research-number">RESEARCH AREA 06</div>
 
-                <div class="research-card">
-                    <h3>Renewable Energy and Distributed Resources</h3>
+                    <h3>Dynamic Signatures of Modern Power Systems</h3>
+
                     <p>
-                        Integration and coordinated control of renewable energy
-                        resources, distributed generation, and flexible loads
-                        to improve power system performance.
+                        Dynamic modeling, stability,
+                        and advanced analyses.
                     </p>
                 </div>
 
             </div>
         </section>
+
 
         <section>
             <h2>Research Software Development</h2>
@@ -342,6 +494,7 @@
 
                 <div class="software-item">
                     <h3>Power Grid Analyzer (PGAz)</h3>
+
                     <p>
                         A MATLAB-based toolbox developed for power system analysis,
                         including power flow, optimal power flow, dynamic simulation,
@@ -349,8 +502,10 @@
                     </p>
                 </div>
 
+
                 <div class="software-item">
                     <h3>Python-Based Power Grid Analyzer (PyGAz)</h3>
+
                     <p>
                         A Python-based power system analysis tool designed to support
                         computational studies, scripting, and future grid analysis.
@@ -359,7 +514,7 @@
 
             </div>
 
-            <p style="margin-top: 20px;">
+            <p class="software-link">
                 Explore our software:
                 <a href="https://tsurinkaew1.github.io/pgazkmitl"
                    target="_blank" rel="noopener noreferrer">
@@ -372,13 +527,13 @@
             <h2>Research Leadership</h2>
 
             <div class="profile">
+
                 <h3>Tossaporn SURINKAEW, Ph.D.</h3>
 
                 <p>
                     Head of PSDSC Research Center and Lecturer at the School of
-                    International &amp; Interdisciplinary Engineering (SIIE),
-                    School of Engineering, King Mongkut's Institute of Technology
-                    Ladkrabang (KMITL), Thailand.
+                    International &amp; Interdisciplinary Engineering,
+                    School of Engineering, KMITL, Thailand.
                 </p>
 
                 <p>
@@ -390,28 +545,73 @@
 
                 <p>
                     Email:
-                    <a href="mailto:tsurinkaew1@gmail.com">tsurinkaew1@gmail.com</a>
+                    <a href="mailto:tossaporn.su@kmitl.ac.th">
+                        tossaporn.su@kmitl.ac.th
+                    </a>
                 </p>
 
                 <p>
                     Research profiles:
+
                     <a href="https://orcid.org/0000-0002-7715-2294"
                        target="_blank" rel="noopener noreferrer">ORCID</a> |
+
                     <a href="https://www.scopus.com/authid/detail.uri?authorId=55837445300"
                        target="_blank" rel="noopener noreferrer">Scopus</a> |
+
                     <a href="https://scholar.google.com/tossaporn"
                        target="_blank" rel="noopener noreferrer">Google Scholar</a> |
+
                     <a href="https://www.researchgate.net/profile/Tossaporn-Surinkaew"
                        target="_blank" rel="noopener noreferrer">ResearchGate</a>
                 </p>
+
             </div>
+
+
+            <div class="profile">
+
+                <h3>Prof. Issarachai NGAMROO, Ph.D.</h3>
+
+                <p>
+                    Professor at the Department of Electrical Engineering,
+                    School of Engineering, KMITL, Thailand, and a director at the
+                    PSDSC Research Center.
+                </p>
+
+                <p>
+                    His research focuses on power system dynamics, stability and control,
+                    power oscillation damping, microgrid stability, renewable energy
+                    integration, and intelligent control strategies for modern power systems.
+                </p>
+
+                <p>
+                    Email:
+                    <a href="mailto:issarachai.ng@kmitl.ac.th">
+                        issarachai.ng@kmitl.ac.th
+                    </a>
+                </p>
+
+                <p>
+                    Research profile:
+                    <a href="https://www.researchgate.net/profile/Issarachai-Ngamroo-2"
+                       target="_blank" rel="noopener noreferrer">ResearchGate</a>
+                </p>
+
+            </div>
+
         </section>
 
     </div>
 
     <footer>
-        <p>Power System Dynamics, Stability, and Control (PSDSC) Research Center</p>
-        <p>School of Engineering, King Mongkut's Institute of Technology Ladkrabang (KMITL), Thailand</p>
+        <p>
+            Power System Dynamics, Stability, and Control (PSDSC) Research Center
+        </p>
+
+        <p>
+            School of Engineering, King Mongkut's Institute of Technology Ladkrabang (KMITL), Thailand
+        </p>
     </footer>
 
 </body>

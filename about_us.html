@@ -222,6 +222,17 @@
             text-decoration: underline;
         }
 
+        .hover-zoom {
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .hover-zoom:hover {
+            transform: scale(1.25);
+            z-index: 10;
+            position: relative;
+        }
+
         /* Footer */
 
         footer {
@@ -331,6 +342,7 @@
             }
         }
 
+
         @media screen and (max-width: 550px) {
             .research-grid {
                 grid-template-columns: 1fr;
@@ -391,9 +403,9 @@
                 the following areas:
             </p>
 
-            <div class="research-grid">
+                <div class="research-grid">
 
-                <div class="research-card">
+                    <div class="research-card">
 
                     <h3>1. Power System Dynamics, Stability, and Control</h3>
 
@@ -401,6 +413,14 @@
                         Small-signal stability, oscillation analysis,
                         and frequency regulation.
                     </p>
+
+                    <br>
+                    <figure>
+                        <img src="./About_Us/4.jpg"
+                             style="width: 100%; margin-right: 10px;"
+                             class="grid-img hover-zoom">
+                    </figure>
+
                 </div>
 
 
@@ -412,6 +432,14 @@
                         Grid-forming/following converters, renewable integration,
                         and HVDC/MTDC systems.
                     </p>
+
+                    <br>
+                    <figure>
+                        <img src="./About_Us/3.jpg"
+                             style="width: 100%; margin-right: 10px;"
+                             class="grid-img hover-zoom">
+                    </figure>
+
                 </div>
 
 
@@ -423,6 +451,14 @@
                         Microgrid operation, renewable integration,
                         and energy management.
                     </p>
+
+                    <br>
+                    <figure>
+                        <img src="./About_Us/2.jpg"
+                             style="width: 100%; margin-right: 10px;"
+                             class="grid-img hover-zoom">
+                    </figure>
+
                 </div>
 
 
@@ -434,7 +470,16 @@
                         Machine learning, intelligent control,
                         and data-driven optimization.
                     </p>
+
+                    <br>
+                    <figure>
+                        <img src="./About_Us/1.jpg"
+                             style="width: 100%; margin-right: 10px;"
+                             class="grid-img hover-zoom">
+                    </figure>
+
                 </div>
+
 
                 <div class="research-card">
 
@@ -443,6 +488,14 @@
                     <p>
                         Cybersecurity, communication-aware monitoring, and resilient control.
                     </p>
+
+                    <br>
+                    <figure>
+                        <img src="./About_Us/5.jpg"
+                             style="width: 100%; margin-right: 10px;"
+                             class="grid-img hover-zoom">
+                    </figure>
+
                 </div>
 
 
@@ -454,9 +507,18 @@
                         Dynamic modeling, stability,
                         and advanced analyses.
                     </p>
+
+                    <br>
+                    <figure>
+                        <img src="./About_Us/6.jpg"
+                             style="width: 100%; margin-right: 10px;"
+                             class="grid-img hover-zoom">
+                    </figure>
+
                 </div>
 
             </div>
+
         </section>
 
         <section>

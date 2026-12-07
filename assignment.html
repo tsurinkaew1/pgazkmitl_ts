@@ -4,180 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-        content="Assignment Submission Portal - Power System Dynamics, Stability, and Control Research Center">
-
+    <meta name="description" content="Assignment Submission Portal - Power System Dynamics, Stability, and Control Research Center">
     <title>Submit Assignment | Power System Dynamics, Stability, and Control Research Center</title>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background-color: #f0f4f8;
-            color: #333;
-            line-height: 1.5;
-        }
-
-        header {
-            background-color: #003366;
-            color: #fff;
-            padding: 20px 0;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.2em;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 20px auto;
-            padding: 25px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-
-        section {
-            margin-bottom: 30px;
-        }
-
-        h2 {
-            color: blue;
-            margin-bottom: 15px;
-        }
-
-        p {
-            margin-bottom: 15px;
-        }
-
-        .intro {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .intro h2 {
-            font-size: 28px;
-            color: #003366;
-        }
-
-        .intro p {
-            font-size: 16px;
-            color: #555;
-        }
-
-        .assignment-box {
-            background-color: #f0f4f8;
-            padding: 25px;
-        }
-
-        .assignment-box h3 {
-            color: #003366;
-            margin-bottom: 10px;
-        }
-
-        .assignment-box label {
-            display: block;
-            margin-top: 18px;
-            margin-bottom: 8px;
-            color: #003366;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f0f4f8; color: #333; line-height: 1.5; }
+        header { background-color: #003366; color: #fff; padding: 20px 0; text-align: center; }
+        header h1 { font-size: 2.2em; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 25px; background-color: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        section { margin-bottom: 30px; }
+        h2 { color: blue; margin-bottom: 15px; }
+        p { margin-bottom: 15px; }
+        .intro { text-align: center; padding: 20px; }
+        .intro h2 { font-size: 28px; color: #003366; }
+        .intro p { font-size: 16px; color: #555; }
+        .assignment-box { background-color: #f0f4f8; padding: 25px; }
+        .assignment-box h3 { color: #003366; margin-bottom: 10px; }
+        .assignment-box label { display: block; margin-top: 18px; margin-bottom: 8px; color: #003366; }
         .assignment-box select,
         .assignment-box input[type="text"],
         .assignment-box input[type="number"],
-        .assignment-box input[type="file"] {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            background-color: white;
-            font-size: 15px;
-        }
-
+        .assignment-box input[type="file"] { display: block; width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #ccc; border-radius: 5px; background-color: white; font-size: 15px; }
         .assignment-box select:focus,
-        .assignment-box input:focus {
-            outline: none;
-            border-color: #0056b3;
-        }
-
-        .filename-preview {
-            margin-top: 15px;
-            padding: 12px;
-            background-color: #fff;
-            border-radius: 5px;
-            font-size: 14px;
-            overflow-wrap: anywhere;
-        }
-
-        .assignment-box .btn {
-            margin-top: 20px;
-            background-color: #003366;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .assignment-box .btn:hover {
-            background-color: #0056b3;
-        }
-
-        .assignment-box .btn:disabled {
-            background-color: #888;
-            cursor: not-allowed;
-        }
-
-        .submission-message {
-            margin-top: 15px;
-            font-weight: bold;
-            overflow-wrap: anywhere;
-        }
-
-        footer {
-            background-color: #003366;
-            color: #fff;
-            text-align: center;
-            padding: 25px 10px;
-            margin-top: 30px;
-        }
-
-        footer p {
-            margin-bottom: 0;
-        }
+        .assignment-box input:focus { outline: none; border-color: #0056b3; }
+        .filename-preview { margin-top: 15px; padding: 12px; background-color: #fff; border-radius: 5px; font-size: 14px; overflow-wrap: anywhere; }
+        .assignment-box .btn { margin-top: 20px; background-color: #003366; color: white; padding: 12px 25px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        .assignment-box .btn:hover { background-color: #0056b3; }
+        .assignment-box .btn:disabled { background-color: #888; cursor: not-allowed; }
+        .submission-message { margin-top: 15px; font-weight: bold; overflow-wrap: anywhere; }
+        footer { background-color: #003366; color: #fff; text-align: center; padding: 25px 10px; margin-top: 30px; }
+        footer p { margin-bottom: 0; }
 
         @media screen and (max-width: 768px) {
-            .container {
-                margin: 10px;
-                padding: 15px;
-            }
-
-            header h1 {
-                font-size: 1.5em;
-                padding: 0 10px;
-            }
-
-            .intro h2 {
-                font-size: 23px;
-            }
-
-            .intro {
-                padding: 10px;
-            }
-
-            .assignment-box {
-                padding: 18px;
-            }
+            .container { margin: 10px; padding: 15px; }
+            header h1 { font-size: 1.5em; padding: 0 10px; }
+            .intro h2 { font-size: 23px; }
+            .intro { padding: 10px; }
+            .assignment-box { padding: 18px; }
         }
     </style>
 </head>

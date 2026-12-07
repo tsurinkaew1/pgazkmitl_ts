@@ -139,6 +139,7 @@
         .research-card {
             background-color: #f0f4f8;
             padding: 25px;
+            min-width: 0;
         }
 
         .research-number {
@@ -174,6 +175,7 @@
         .software-item {
             background-color: #f0f4f8;
             padding: 25px;
+            min-width: 0;
         }
 
         .software-item h3 {
@@ -221,6 +223,30 @@
         .profile a:hover {
             text-decoration: underline;
         }
+
+        /* Profile Figure */
+
+        .profile-figure {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .profile-figure img {
+            width: 15%;
+            max-width: 200px;
+            height: auto;
+            display: inline-block;
+            border-radius: 5px;
+        }
+
+        /* General Image Styling */
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Hover Zoom */
 
         .hover-zoom {
             transition: transform 0.3s ease;
@@ -292,13 +318,19 @@
             min-width: 0;
         }
 
+        /* Tablet */
+
         @media screen and (max-width: 900px) {
+
             .research-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
+        /* Tablet and Smartphone */
+
         @media screen and (max-width: 768px) {
+
             header h1 {
                 font-size: 1.8em;
                 padding: 0 10px;
@@ -340,14 +372,56 @@
             .profile {
                 padding: 18px;
             }
+
+            /* Profile Image - Tablet */
+
+            .profile-figure img {
+                width: 40%;
+                max-width: 180px;
+            }
         }
 
+        /* Smartphone */
 
         @media screen and (max-width: 550px) {
+
             .research-grid {
                 grid-template-columns: 1fr;
             }
+
+            nav {
+                gap: 2px;
+                padding: 8px 5px;
+            }
+
+            nav a {
+                font-size: 0.95em;
+                margin: 4px 7px;
+            }
+
+            header h1 {
+                font-size: 1.5em;
+            }
+
+            .container {
+                margin: 8px;
+                padding: 12px;
+            }
+
+            /* Profile Image - Smartphone */
+
+            .profile-figure img {
+                width: 55%;
+                max-width: 180px;
+            }
+
+            /* Prevent Hover Zoom Issues on Touch Devices */
+
+            .hover-zoom:hover {
+                transform: none;
+            }
         }
+
     </style>
 
     <script>

@@ -8,202 +8,57 @@
     <meta name="google-site-verification" content="aue4GYJAIuLacglZTNvulmQuEE_T-xnB9AiPggv7ruk" />
     <title>Power System Dynamics, Stability, and Control Research Center</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background-color: #f0f4f8;
-            color: #333;
-            line-height: 1.5;
-        }
-
-        header {
-            background-color: #003366;
-            color: #fff;
-            padding: 20px 0;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.5em;
-        }
-
-        nav {
-            background-color: #003366;
-            text-align: center;
-            padding: 10px 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 5px;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        nav a {
-            color: #fff;
-            margin: 0 15px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.25em;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-
-        section {
-            margin-bottom: 30px;
-        }
-
-        h2 {
-            color: blue;
-            margin-bottom: 15px;
-        }
-
-        p {
-            margin-bottom: 15px;
-        }
-
-        .btn {
-            background-color: #007BFF;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 16px;
-            text-align: center;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            display: inline-block;
-            transition: background-color 0.3s, transform 0.2s;
-            }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f0f4f8; color: #333; line-height: 1.5; }
+        header { background-color: #003366; color: #fff; padding: 20px 0; text-align: center; }
+        header h1 { font-size: 2.5em; }
+        nav { background-color: #003366; text-align: center; padding: 10px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 1200px; margin: auto; }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; font-size: 1.25em; }
+        nav a:hover { text-decoration: underline; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        section { margin-bottom: 30px; }
+        h2 { color: blue; margin-bottom: 15px; }
+        p { margin-bottom: 15px; }
 
         /* Base button style */
-        .btn {
-            background-color: #003366; /* Dark blue */
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 16px;
-            border: none;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-            text-decoration: none; /* For <a> elements */
-            display: inline-block;
-            text-align: center;
-        }
+        .btn { background-color: #003366; color: white; padding: 10px 20px; border-radius: 5px; font-size: 16px; border: none; cursor: pointer; transition: background-color 0.3s ease, transform 0.2s ease; text-decoration: none; display: inline-block; text-align: center; }
 
         /* Hover effect */
-        .btn:hover {
-            background-color: #0056b3;
-            transform: scale(1.05);
-        }
+        .btn:hover { background-color: #0056b3; transform: scale(1.05); }
 
-        footer {
-            background-color: #003366;
-            color: #fff;
-            text-align: center;
-            padding: 25px 0;
-            margin-top: 30px;
-        }
-
-        .contact-form {
-            background: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            width: 500px;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        .contact-form button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .contact-form button:hover {
-            background-color: #45a049;
-        }
+        footer { background-color: #003366; color: #fff; text-align: center; padding: 25px 0; margin-top: 30px; }
+        .contact-form { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); width: 500px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        .contact-form button { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%; }
+        .contact-form button:hover { background-color: #45a049; }
 
         /* Flexbox container for Subscriptions and Contact Us */
-        .contact-subscription {
-            display: flex;
-            justify-content: space-between;
-            gap: 30px;
-        }
-
-        .contact-subscription > section {
-            flex: 1;
-        }
-
-        .btn.disabled {
-                pointer-events: none; /* Disable clicking */
-                opacity: 0.5;         /* Make it look inactive */
-                cursor: default;      /* Change cursor */
-         }
+        .contact-subscription { display: flex; justify-content: space-between; gap: 30px; }
+        .contact-subscription > section { flex: 1; }
+        .btn.disabled { pointer-events: none; /* Disable clicking */ opacity: 0.5; /* Make it look inactive */ cursor: default; /* Change cursor */ }
 
         @media screen and (max-width: 768px) {
-        .container {
-            padding: 10px;
-        }
-        #About PGAz h2 {
-            font-size: 24px;
-            text-align: center;
-        }
-        /* Make images and text stack on smaller screens */
-        .container > div {
-            flex: 1 100%;  /* Make each section take full width */
-            max-width: 100%;
-            margin-bottom: 20px;
-        }
-        /* Ensure images do not overflow */
-        img {
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-        }
+            .container { padding: 10px; }
+            #About\ PGAz h2 { font-size: 24px; text-align: center; }
+
+            /* Make images and text stack on smaller screens */
+            .container > div { flex: 1 100%; /* Make each section take full width */ max-width: 100%; margin-bottom: 20px; }
+
+            /* Ensure images do not overflow */
+            img { width: 100%; height: auto; max-width: 100%; }
         }
     </style>
 
     <script>
-        <script>
-            function showPopup() {
-                document.getElementById('popup').style.display = 'block';
-                document.getElementById('popup-overlay').style.display = 'block';
-            }
+        function showPopup() {
+            document.getElementById('popup').style.display = 'block';
+            document.getElementById('popup-overlay').style.display = 'block';
+        }
 
-            function closePopup() {
-                document.getElementById('popup').style.display = 'none';
-                document.getElementById('popup-overlay').style.display = 'none';
-            }
-        </script>
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('popup-overlay').style.display = 'none';
+        }
     </script>
 </head>
 

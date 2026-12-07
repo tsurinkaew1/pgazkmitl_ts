@@ -3,354 +3,416 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | PSDSC Research Center</title>
-
+    <meta name="description" content="Power Grid Analyzer (PGAz) - Software Update and Download Page">
+    <meta name="google-site-verification" content="aue4GYJAIuLacglZTNvulmQuEE_T-xnB9AiPggv7ruk" />
+    <title>Power System Dynamics, Stability, and Control Research Center</title>
     <style>
-        body {
+        * {
             margin: 0;
-            background: #f0f4f8;
-            color: #333;
+            padding: 0;
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #333;
             line-height: 1.5;
         }
 
         header {
-            background: #003366;
-            color: white;
+            background-color: #003366;
+            color: #fff;
+            padding: 20px 0;
             text-align: center;
-            padding: 20px;
         }
 
         header h1 {
-            margin: 0 0 10px;
             font-size: 2.5em;
         }
 
         nav {
+            background-color: #003366;
+            text-align: center;
+            padding: 10px 0;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 5px;
             max-width: 1200px;
             margin: auto;
-            padding: 12px;
-            background: #003366;
         }
 
         nav a {
-            color: white;
+            color: #fff;
+            margin: 0 15px;
             text-decoration: none;
             font-weight: bold;
-            font-size: 1.1em;
-            padding: 8px 12px;
+            font-size: 1.25em;
         }
 
         nav a:hover {
-            background: #0056b3;
-            border-radius: 4px;
+            text-decoration: underline;
         }
 
         .container {
             max-width: 1200px;
             margin: 20px auto;
-            padding: 25px;
-            background: white;
+            padding: 20px;
+            background-color: #fff;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
 
         section {
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         h2 {
-            color: #003366;
-            border-bottom: 2px solid #dce4ec;
-            padding-bottom: 8px;
+            color: blue;
+            margin-bottom: 15px;
         }
 
-        h3 {
-            color: #0056b3;
+        p {
+            margin-bottom: 15px;
         }
 
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .research-card {
-            padding: 18px;
-            background: #f5f8fc;
-            border-left: 4px solid #003366;
+        .btn {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
             border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: background-color 0.3s, transform 0.2s;
+            }
+
+        /* Base button style */
+        .btn {
+            background-color: #003366; /* Dark blue */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none; /* For <a> elements */
+            display: inline-block;
+            text-align: center;
         }
 
-        .research-card h3 {
-            margin-top: 0;
-        }
-
-        .profile {
-            background: #f5f8fc;
-            padding: 20px;
-            border-radius: 6px;
-        }
-
-        .software {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .software-item {
-            flex: 1;
-            min-width: 250px;
-            padding: 20px;
-            background: #f5f8fc;
-            border-radius: 6px;
-        }
-
-        .software-item a {
-            color: #0056b3;
-            font-weight: bold;
-        }
-
-        .research-list li {
-            margin-bottom: 10px;
+        /* Hover effect */
+        .btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
         }
 
         footer {
-            background: #003366;
-            color: white;
+            background-color: #003366;
+            color: #fff;
             text-align: center;
-            padding: 15px;
-            margin-top: 25px;
+            padding: 25px 0;
+            margin-top: 30px;
         }
 
-        @media (max-width: 768px) {
-            .container {
-                margin: 10px;
-                padding: 18px;
-            }
+        .contact-form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+        }
 
-            .research-grid {
-                grid-template-columns: 1fr;
-            }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
 
-            header h1 {
-                font-size: 1.8em;
-            }
+        .contact-form button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .contact-form button:hover {
+            background-color: #45a049;
+        }
+
+        /* Flexbox container for Subscriptions and Contact Us */
+        .contact-subscription {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .contact-subscription > section {
+            flex: 1;
+        }
+
+        .btn.disabled {
+                pointer-events: none; /* Disable clicking */
+                opacity: 0.5;         /* Make it look inactive */
+                cursor: default;      /* Change cursor */
+         }
+
+        @media screen and (max-width: 768px) {
+        .container {
+            padding: 10px;
+        }
+        #About PGAz h2 {
+            font-size: 24px;
+            text-align: center;
+        }
+        /* Make images and text stack on smaller screens */
+        .container > div {
+            flex: 1 100%;  /* Make each section take full width */
+            max-width: 100%;
+            margin-bottom: 20px;
+        }
+        /* Ensure images do not overflow */
+        img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
         }
     </style>
+
+    <script>
+        <script>
+            function showPopup() {
+                document.getElementById('popup').style.display = 'block';
+                document.getElementById('popup-overlay').style.display = 'block';
+            }
+
+            function closePopup() {
+                document.getElementById('popup').style.display = 'none';
+                document.getElementById('popup-overlay').style.display = 'none';
+            }
+        </script>
+    </script>
 </head>
 
 <body>
 
-<header>
-    <h1>Power System Dynamics, Stability, and Control (PSDSC) Research Center</h1>
-    <p>
-        Room: 407/2, Building: ECC, King Mongkut's Institute of Technology Ladkrabang
-        (<strong>KMITL</strong>), Bangkok 10520, Thailand
-    </p>
-</header>
-
-<nav>
-    <a href="about_us.html">About Us</a>
-    <a href="index.html#About%20PGAz">Software</a>
-    <a href="our_team.html">Our Team</a>
-    <a href="publications.html">Publications</a>
-    <a href="team_activity.html">Team Activity</a>
-    <a href="announcement.html">News & Announcements</a>
-    <a href="assignment.html">Submit Assignment</a>
-</nav>
-
-<div class="container">
-
-    <section>
-        <h2>About PSDSC Research Center</h2>
-
+    <header>
+        <h1>Power System Dynamics, Stability, and Control (PSDSC) Research Center</h1>
         <p>
-            The Power System Dynamics, Stability, and Control (PSDSC) Research Center
-            at King Mongkut's Institute of Technology Ladkrabang (KMITL), Thailand,
-            focuses on research and development in modern electrical power systems.
-            Our research aims to address emerging challenges in power system dynamics,
-            stability, and control, particularly in future power grids with increasing
-            integration of renewable energy and inverter-based resources.
+            Room: 407/2, Building: ECC, King Mongkut's Institute of Technology Ladkrabang
+            (<strong>KMITL</strong>), Bangkok 10520, Thailand
         </p>
+    </header>
 
-        <p>
-            The center emphasizes advanced power system modeling, computational
-            techniques, dynamic analysis, and intelligent control strategies.
-            Our research combines theoretical developments, numerical simulations,
-            and practical computational tools to support the analysis and enhancement
-            of future power system stability.
-        </p>
-    </section>
+    <nav>
+        <a href="about_us.html">About Us</a>
+        <a href="index.html#About%20PGAz">Software</a>
+        <a href="our_team.html">Our Team</a>
+        <a href="publications.html">Publications</a>
+        <a href="team_activity.html">Team Activity</a>
+        <a href="announcement.html">News & Announcements</a>
+        <a href="assignment.html">Submit Assignment</a>
+    </nav>
 
-    <section>
-        <h2>Research Areas</h2>
+    <div class="container">
 
-        <div class="research-grid">
-
-            <div class="research-card">
-                <h3>Power System Dynamics, Stability, and Control</h3>
-                <p>
-                    Investigation of power system dynamic behavior, oscillation
-                    analysis, damping control, frequency stability, and voltage
-                    stability in modern electrical networks.
-                </p>
-            </div>
-
-            <div class="research-card">
-                <h3>Future Power Grid Stability</h3>
-                <p>
-                    Stability analysis and enhancement of future power systems
-                    with high penetration of renewable energy and inverter-based
-                    resources, including low-inertia and zero-inertia power grids.
-                </p>
-            </div>
-
-            <div class="research-card">
-                <h3>Grid-Forming and Grid-Following Converters</h3>
-                <p>
-                    Modeling, analysis, and intelligent control of grid-forming
-                    and grid-following converters for renewable energy integration
-                    and microgrid stability enhancement.
-                </p>
-            </div>
-
-            <div class="research-card">
-                <h3>Microgrid Control and Stability</h3>
-                <p>
-                    Advanced control strategies for microgrids, including
-                    distributed energy resources, controllable loads, energy
-                    storage systems, and coordinated control.
-                </p>
-            </div>
-
-            <div class="research-card">
-                <h3>Intelligent and Data-Driven Control</h3>
-                <p>
-                    Application of artificial intelligence, machine learning,
-                    neural networks, and data-driven techniques for power system
-                    monitoring, analysis, and control.
-                </p>
-            </div>
-
-            <div class="research-card">
-                <h3>Power System Modeling and Computation</h3>
-                <p>
-                    Development of mathematical models, numerical algorithms,
-                    computational methods, and scripting techniques for
-                    advanced power system analysis.
-                </p>
-            </div>
-
-            <div class="research-card">
-                <h3>Power System Cybersecurity and Resilience</h3>
-                <p>
-                    Investigation of the effects of communication uncertainties
-                    and cyber threats on power system operation, stability,
-                    and control.
-                </p>
-            </div>
-
-            <div class="research-card">
-                <h3>Renewable Energy and Distributed Resources</h3>
-                <p>
-                    Integration and coordinated control of renewable energy
-                    resources, distributed generation, and flexible loads
-                    to improve power system performance.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <section>
-        <h2>Research Software Development</h2>
-
-        <p>
-            The PSDSC Research Center develops computational tools to support
-            power system education, research, and engineering applications.
-            Our current software development focuses on the following tools:
-        </p>
-
-        <div class="software">
-
-            <div class="software-item">
-                <h3>Power Grid Analyzer (PGAz)</h3>
-                <p>
-                    A MATLAB-based toolbox developed for power system analysis,
-                    including power flow, optimal power flow, dynamic simulation,
-                    small-signal stability analysis, and bifurcation analysis.
-                </p>
-            </div>
-
-            <div class="software-item">
-                <h3>Python-Based Power Grid Analyzer (PyGAz)</h3>
-                <p>
-                    A Python-based power system analysis tool designed to support
-                    computational studies, scripting, and future grid analysis.
-                </p>
-            </div>
-
-        </div>
-
-        <p style="margin-top: 20px;">
-            Explore our software:
-            <a href="https://tsurinkaew1.github.io/pgazkmitl"
-               target="_blank" rel="noopener noreferrer">
-                PGAz and PyGAz
-            </a>
-        </p>
-    </section>
-
-    <section>
-        <h2>Research Leadership</h2>
-
-        <div class="profile">
-            <h3>Tossaporn SURINKAEW, Ph.D.</h3>
+        <section>
+            <h2>About PSDSC Research Center</h2>
 
             <p>
-                Head of PSDSC Research Center and Lecturer at the School of
-                International &amp; Interdisciplinary Engineering (SIIE),
-                School of Engineering, King Mongkut's Institute of Technology
-                Ladkrabang (KMITL), Thailand.
+                The Power System Dynamics, Stability, and Control (PSDSC) Research Center
+                at King Mongkut's Institute of Technology Ladkrabang (KMITL), Thailand,
+                focuses on research and development in modern electrical power systems.
+                Our research aims to address emerging challenges in power system dynamics,
+                stability, and control, particularly in future power grids with increasing
+                integration of renewable energy and inverter-based resources.
             </p>
 
             <p>
-                He received his Ph.D. in Electrical Engineering from Central
-                Queensland University, Australia, in 2022. His research
-                interests focus on power system modeling, computation, and
-                control, with particular emphasis on future power grid stability.
+                The center emphasizes advanced power system modeling, computational
+                techniques, dynamic analysis, and intelligent control strategies.
+                Our research combines theoretical developments, numerical simulations,
+                and practical computational tools to support the analysis and enhancement
+                of future power system stability.
             </p>
+        </section>
+
+        <section>
+            <h2>Research Areas</h2>
+
+            <div class="research-grid">
+
+                <div class="research-card">
+                    <h3>Power System Dynamics, Stability, and Control</h3>
+                    <p>
+                        Investigation of power system dynamic behavior, oscillation
+                        analysis, damping control, frequency stability, and voltage
+                        stability in modern electrical networks.
+                    </p>
+                </div>
+
+                <div class="research-card">
+                    <h3>Future Power Grid Stability</h3>
+                    <p>
+                        Stability analysis and enhancement of future power systems
+                        with high penetration of renewable energy and inverter-based
+                        resources, including low-inertia and zero-inertia power grids.
+                    </p>
+                </div>
+
+                <div class="research-card">
+                    <h3>Grid-Forming and Grid-Following Converters</h3>
+                    <p>
+                        Modeling, analysis, and intelligent control of grid-forming
+                        and grid-following converters for renewable energy integration
+                        and microgrid stability enhancement.
+                    </p>
+                </div>
+
+                <div class="research-card">
+                    <h3>Microgrid Control and Stability</h3>
+                    <p>
+                        Advanced control strategies for microgrids, including
+                        distributed energy resources, controllable loads, energy
+                        storage systems, and coordinated control.
+                    </p>
+                </div>
+
+                <div class="research-card">
+                    <h3>Intelligent and Data-Driven Control</h3>
+                    <p>
+                        Application of artificial intelligence, machine learning,
+                        neural networks, and data-driven techniques for power system
+                        monitoring, analysis, and control.
+                    </p>
+                </div>
+
+                <div class="research-card">
+                    <h3>Power System Modeling and Computation</h3>
+                    <p>
+                        Development of mathematical models, numerical algorithms,
+                        computational methods, and scripting techniques for
+                        advanced power system analysis.
+                    </p>
+                </div>
+
+                <div class="research-card">
+                    <h3>Power System Cybersecurity and Resilience</h3>
+                    <p>
+                        Investigation of the effects of communication uncertainties
+                        and cyber threats on power system operation, stability,
+                        and control.
+                    </p>
+                </div>
+
+                <div class="research-card">
+                    <h3>Renewable Energy and Distributed Resources</h3>
+                    <p>
+                        Integration and coordinated control of renewable energy
+                        resources, distributed generation, and flexible loads
+                        to improve power system performance.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Research Software Development</h2>
 
             <p>
-                Email:
-                <a href="mailto:tsurinkaew1@gmail.com">tsurinkaew1@gmail.com</a>
+                The PSDSC Research Center develops computational tools to support
+                power system education, research, and engineering applications.
+                Our current software development focuses on the following tools:
             </p>
 
-            <p>
-                Research profiles:
-                <a href="https://orcid.org/0000-0002-7715-2294"
-                   target="_blank" rel="noopener noreferrer">ORCID</a> |
-                <a href="https://www.scopus.com/authid/detail.uri?authorId=55837445300"
-                   target="_blank" rel="noopener noreferrer">Scopus</a> |
-                <a href="https://scholar.google.com/tossaporn"
-                   target="_blank" rel="noopener noreferrer">Google Scholar</a> |
-                <a href="https://www.researchgate.net/profile/Tossaporn-Surinkaew"
-                   target="_blank" rel="noopener noreferrer">ResearchGate</a>
+            <div class="software">
+
+                <div class="software-item">
+                    <h3>Power Grid Analyzer (PGAz)</h3>
+                    <p>
+                        A MATLAB-based toolbox developed for power system analysis,
+                        including power flow, optimal power flow, dynamic simulation,
+                        small-signal stability analysis, and bifurcation analysis.
+                    </p>
+                </div>
+
+                <div class="software-item">
+                    <h3>Python-Based Power Grid Analyzer (PyGAz)</h3>
+                    <p>
+                        A Python-based power system analysis tool designed to support
+                        computational studies, scripting, and future grid analysis.
+                    </p>
+                </div>
+
+            </div>
+
+            <p style="margin-top: 20px;">
+                Explore our software:
+                <a href="https://tsurinkaew1.github.io/pgazkmitl"
+                   target="_blank" rel="noopener noreferrer">
+                    PGAz and PyGAz
+                </a>
             </p>
-        </div>
-    </section>
+        </section>
 
-</div>
+        <section>
+            <h2>Research Leadership</h2>
 
-<footer>
-    <p>Power System Dynamics, Stability, and Control (PSDSC) Research Center</p>
-    <p>School of Engineering, King Mongkut's Institute of Technology Ladkrabang (KMITL), Thailand</p>
-</footer>
+            <div class="profile">
+                <h3>Tossaporn SURINKAEW, Ph.D.</h3>
+
+                <p>
+                    Head of PSDSC Research Center and Lecturer at the School of
+                    International &amp; Interdisciplinary Engineering (SIIE),
+                    School of Engineering, King Mongkut's Institute of Technology
+                    Ladkrabang (KMITL), Thailand.
+                </p>
+
+                <p>
+                    He received his Ph.D. in Electrical Engineering from Central
+                    Queensland University, Australia, in 2022. His research
+                    interests focus on power system modeling, computation, and
+                    control, with particular emphasis on future power grid stability.
+                </p>
+
+                <p>
+                    Email:
+                    <a href="mailto:tsurinkaew1@gmail.com">tsurinkaew1@gmail.com</a>
+                </p>
+
+                <p>
+                    Research profiles:
+                    <a href="https://orcid.org/0000-0002-7715-2294"
+                       target="_blank" rel="noopener noreferrer">ORCID</a> |
+                    <a href="https://www.scopus.com/authid/detail.uri?authorId=55837445300"
+                       target="_blank" rel="noopener noreferrer">Scopus</a> |
+                    <a href="https://scholar.google.com/tossaporn"
+                       target="_blank" rel="noopener noreferrer">Google Scholar</a> |
+                    <a href="https://www.researchgate.net/profile/Tossaporn-Surinkaew"
+                       target="_blank" rel="noopener noreferrer">ResearchGate</a>
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Power System Dynamics, Stability, and Control (PSDSC) Research Center</p>
+        <p>School of Engineering, King Mongkut's Institute of Technology Ladkrabang (KMITL), Thailand</p>
+    </footer>
 
 </body>
 </html>

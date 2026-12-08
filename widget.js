@@ -1,4 +1,3 @@
-/* Privacy-conscious visitor counter */
 (() => {
   const script = document.currentScript;
 

@@ -43,6 +43,15 @@
             .intro { padding: 10px; }
             .assignment-box { padding: 18px; }
         }
+        @media screen and (max-width: 550px) {
+                nav { gap: 2px; padding: 8px 5px; justify-content: flex-start; }
+                nav a { font-size: 0.95em; margin: 4px 7px; }
+            }
+
+        /* Navigation Bar */
+            nav { background-color: #003366; text-align: center; padding: 10px 0; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 5px; width: 100%; margin: auto; overflow-x: auto; }
+            nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; font-size: 1.25em; white-space: nowrap; }
+            nav a:hover { color: #fff; text-decoration: underline; }
     </style>
 </head>
 
@@ -52,12 +61,18 @@
         <h1>
             Power System Dynamics, Stability, and Control (<strong>PSDSC</strong>) Research Center
         </h1>
-
-        <p>
-            Room: 407/2, Building: ECC,
-            King Mongkut's Institute of Technology Ladkrabang (<strong>KMITL</strong>), Bangkok 10520, Thailand
-        </p>
+        <p>Room: 407/2, Building: ECC, King Mongkut's Institute of Technology Ladkrabang (<strong>KMITL</strong>), Bangkok 10520, Thailand </p>
     </header>
+
+    <nav>
+        <a href="about_us.html" target="_blank">About Us</a>
+        <a href="#About PGAz">Software</a>
+        <a href="our_team.html" target="_blank">Our Team</a>
+        <a href="publications.html" target="_blank">Publications</a>
+        <a href="team_activity.html" target="_blank">Team Activity</a>
+        <a href="announcement.html" target="_blank">News & Announcements</a>
+        <a href="assignment.html" target="_blank">Submit Assignment</a>
+    </nav>
 
     <div class="container">
 

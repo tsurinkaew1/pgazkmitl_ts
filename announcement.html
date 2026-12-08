@@ -1,122 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="News & Announcements - Master's and Ph.D. Positions in PSDSC Laboratory">
         <title>News & Announcements - PSDSC Laboratory</title>
         <style>
-            /* Basic Reset */
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-                font-family: Arial, sans-serif;
-            }
+            /* General */
+            * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+            body { background-color: #f0f4f8; color: #333; line-height: 1.5; }
 
-            body {
-                background-color: #f0f4f8;
-                color: #333;
-                line-height: 1.5;
-            }
+            /* Header */
+            header { background-color: #003366; color: #fff; padding: 20px 0; text-align: center; }
+            header h1 { font-size: 2.5em; }
 
-            header {
-                background-color: #003366;
-                color: #fff;
-                padding: 20px 0;
-                text-align: center;
-            }
+            /* Main Container */
+            .container { max-width: 1300px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
 
-            header h1 {
-                font-size: 2.5em;
-            }
-
-            .container {
-                max-width: 1300px;
-                margin: 20px auto;
-                padding: 20px;
-                background-color: #fff;
-                border-radius: 8px;
-                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            }
-
-            .news-list {
-                list-style-type: decimal; /* Changes to numbered list */
-                padding-left: 20px;
-            }
-
-            .news-list li {
-                background-color: #003366;
-                color: white;
-                padding: 10px;
-                margin: 10px 0;
-                border-radius: 5px;
-                cursor: pointer;
-                font-size: 18px;
-                transition: background-color 0.3s, transform 0.2s;
-            }
-
-            .news-list li:hover {
-                background-color: #0056b3;
-                transform: scale(1.01);
-            }
+            /* News List */
+            .news-list { list-style-type: decimal; padding-left: 20px; }
+            .news-list li { background-color: #003366; color: white; padding: 10px; margin: 10px 0; border-radius: 5px; cursor: pointer; font-size: 18px; transition: background-color 0.3s, transform 0.2s; }
+            .news-list li:hover { background-color: #0056b3; transform: scale(1.01); }
 
             /* Popup Styles */
-            .popup-overlay {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.5);
-                z-index: 1000;
-                display: none;
-              }
+            .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1000; display: none; }
+            .popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 75%; height: 75%; background-color: white; padding: 20px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); overflow-y: auto; z-index: 1001; display: none; }
+            .popup .btn-close { background-color: #0056b3; color: white; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-size: 16px; border: none; margin-top: 10px; }
+            .popup h2 { color: blue; }
+            .popup .btn-close:hover { background-color: #0056b3; }
 
-            .popup {
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                width: 75%;
-                height: 75%;
-                background-color: white;
-                padding: 20px;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-                overflow-y: auto;
-                z-index: 1001;
-                display: none;
-              }
+            /* Indentation for Bullet Points */
+            .popup ul { padding-left: 50px; }
+            .popup ul li { margin-bottom: 0px; }
 
-            .popup .btn-close {
-                background-color: #0056b3; /* Blue background */
-                color: white;
-                padding: 8px 16px;
-                border-radius: 5px;
-                cursor: pointer;
-                font-size: 16px;
-                border: none;
-                margin-top: 10px;
-            }
-
-            .popup h2 {
-                color: blue; /* Blue color */
-            }
-
-            .popup .btn-close:hover {
-                background-color: #0056b3; /* Darker blue on hover */
-            }
-
-            /* Indentation for bullet points */
-            .popup ul {
-                padding-left: 50px; /* Indent the entire list */
-            }
-
-            .popup ul li {
-                margin-bottom: 0px; /* Add space between items */
-            }
-
-            /* Navigation Bar */
+            /* Navigation */
             nav { background-color: #003366; text-align: center; padding: 10px 0; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 5px; width: 100%; margin: auto; overflow-x: auto; }
             nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; font-size: 1.25em; white-space: nowrap; }
             nav a:hover { color: #fff; text-decoration: underline; }
@@ -125,6 +43,8 @@
             @media screen and (max-width: 768px) {
                 nav a { font-size: 1em; margin: 5px 8px; }
             }
+
+            /* Smartphone */
             @media screen and (max-width: 550px) {
                 nav { gap: 2px; padding: 8px 5px; justify-content: flex-start; }
                 nav a { font-size: 0.95em; margin: 4px 7px; }

@@ -6,23 +6,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team Activity</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f4f8; margin: 0; padding: 0; font-size: 11pt; }
-        header { background-color: #003366; color: white; padding: 20px; text-align: center; }
+        /* General */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f0f4f8; font-size: 11pt; }
+
+        /* Header */
+        header { background-color: #003366; color: white; padding: 20px 0; text-align: center; }
+        header h1 { color: white; font-size: 2.5em; font-weight: bold; text-align: center; padding: 0 10px; }
+        .colored-text { color: white; display: block; font-size: inherit; font-weight: bold; }
+
+        /* Main Container */
         .container { max-width: 1250px; margin: 30px auto; padding: 20px; background-color: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
-        h1 { color: #003366; text-align: center; margin-bottom: 30px; width: 100%; padding: 0 20px; box-sizing: border-box; }
-        .colored-text { color: #003366; display: block; font-size: 2em; }
+
+        /* Team Activity */
         .team-activity { display: flex; flex-direction: column; align-items: center; margin-bottom: 50px; }
         .activity-item { background-color: #ffffff; border-radius: 8px; margin-bottom: 20px; padding: 15px; width: 50%; box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); }
         .activity-item h2 { color: #003366; margin-bottom: 10px; }
-        .activity-item p { color: #666; margin-bottom: 10px; }
+        .activity-item p { color: #666; margin-bottom: 10px; overflow-wrap: anywhere; width: 100%; }
         .activity-item .date { font-weight: bold; color: #003366; }
-        .activity-item .highlight { color: #ff6600; /* Highlight color */ }
+        .activity-item .highlight { color: #ff6600; }
         .activity-item ul { padding-left: 20px; margin-top: 10px; }
-        figure { margin-top: 20px; text-align: center; }
-        .image-container { display: grid; grid-template-columns: repeat(4, 1fr); /* 4 equal-width columns */ grid-gap: 40px; /* Space between images */ justify-items: center; /* Center images in each grid cell */ margin-top: 20px; }
+
+        /* Images */
+        figure { margin: 0; margin-top: 20px; text-align: center; }
+        .image-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; justify-items: center; margin-top: 20px; }
         .grid-img { width: 100%; height: auto; max-width: 100%; cursor: pointer; transition: transform 0.25s ease; }
         .grid-img:hover { transform: scale(1.4); }
-        figure { margin: 0; }
+
+        /* Footer */
         footer { background-color: #003366; color: #fff; text-align: center; padding: 15px 0; margin-top: 30px; }
 
         /* Navigation Bar */
@@ -30,13 +41,22 @@
         nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; font-size: 1.25em; white-space: nowrap; }
         nav a:hover { color: #fff; text-decoration: underline; }
 
-        /* Tablet and Smartphone */
+        /* Tablet */
         @media screen and (max-width: 768px) {
+            header h1 { font-size: 1.8em; padding: 0 10px; }
             nav a { font-size: 1em; margin: 5px 8px; }
+            .activity-item { width: 80%; }
+            .image-container { grid-template-columns: repeat(2, 1fr); gap: 20px; }
         }
+
+        /* Smartphone */
         @media screen and (max-width: 550px) {
+            header h1 { font-size: 1.5em; }
             nav { gap: 2px; padding: 8px 5px; justify-content: flex-start; }
             nav a { font-size: 0.95em; margin: 4px 7px; }
+            .container { margin: 8px; padding: 12px; }
+            .activity-item { width: 100%; }
+            .image-container { grid-template-columns: 1fr; gap: 15px; }
         }
 
         /* Ensure long text fits and wraps within the container */

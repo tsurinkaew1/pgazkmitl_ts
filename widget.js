@@ -35,7 +35,7 @@
     .vc-country-count { font-size:14px; font-weight:650; font-variant-numeric:tabular-nums; color:#000; }
     .vc-muted { color:#000; font-size:12px; }
     .vc-map-section { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; max-width:100%; margin:0 auto; padding:0; box-sizing:border-box; }
-    #vc-world-map { display:block; width:140%; max-width:none; height:auto; aspect-ratio:2/1; transform:translateX(0); margin:0 auto; overflow:visible; background:transparent; }
+    #vc-world-map { display:block; width:130%; max-width:none; height:auto; aspect-ratio:2/1; transform:translateX(0); margin:0 auto; overflow:visible; background:transparent; }
     .vc-map-country { stroke:#fff; stroke-width:0.8; stroke-linejoin:round; cursor:pointer; transition:fill 0.2s ease,stroke 0.15s ease; }
     .vc-map-country:hover { stroke:#222; stroke-width:1.8; }
     .vc-map-tooltip { display:none; position:fixed; z-index:99999; transform:translate(-50%,-100%); padding:7px 12px; border-radius:6px; background:#222; color:#fff; font:600 13px/1.4 system-ui,sans-serif; white-space:nowrap; pointer-events:none; box-shadow:0 2px 8px rgba(0,0,0,.25); }

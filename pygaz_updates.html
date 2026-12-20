@@ -1,0 +1,134 @@
+    <section style="overflow-y: scroll; height: 280pt; border: 1px solid #ccc; padding: 10px;">
+            <ul style="padding-left: 50px;">
+
+                <li>
+                  <span style="color: teal; font-weight: bold;">8th December 2026</span> — The updates included:
+                  <ul style="margin-left: 20px; padding-left: 20px;">
+                    <li>Improved the dynamic simulation capabilities by integrating sparse Jacobians for small-signal stability and time-domain simulations.</li>
+                    <li>Expanded the component models to cover synchronous machines, excitation systems, PSS, and turbine-governor systems, and validated them against PSAT and <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>. Also started developing induction motor models.</li>
+                    <li>Added more stability analysis features, including state-space models, closed-loop control analysis, large-scale eigenvalue computation, and Q–V modal analysis.</li>
+                    <li>Started developing synthetic Thai grid model/network.</li>
+                    <li>Developed 300-bus and 2,000-bus networks at 115, 230, and 500 kV, including N−1 security sizing, PSS tuning, and export to <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>. The PF results were also validated against <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>.</li>
+                  </ul>
+                  [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>26th November 2026</span> — The updates included:
+                  <ul style="margin-left: 20px; padding-left: 20px;">
+                    <li>Upgraded the GUI with model-specific device symbols, formal mathematical notation consistent with the corresponding model equations, diagram editing, and animation capabilities across all studies.</li>
+                    <li>Added dedicated symbols for each power system model, including synchronous machines (with order specifications and associated AVR, PSS, and governor models), GFL and GFM IBRs, WECC converters, and VSC stations.</li>
+                    <li>Added a scripting environment with a dedicated script editor and command window.</li>
+                    <li>Integrated scripted simulations with the GUI, allowing simulation results to be displayed directly on the network diagrams and plots.</li>
+                  </ul>
+                  [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>10th November 2026</span> — The updates included:
+                  <ul style="margin-left: 20px; padding-left: 20px;">
+                    <li>Rebuilted the <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> dynamic core on the full sparse network and tested it on systems from 14 up to 2,000 buses.</li>
+                    <li>Validated induction motor and BESS models against ANDES and QSTS results against OpenDSS.</li>
+                    <li>Added Hopf bifurcation detection, PCE sensitivity analysis, and stochastic dynamics.</li>
+                    <li>Added support for <strong style="color: black;">P</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> version 1.3 features, including Gauss–Seidel PF, ZIP loads, AVR and PSS models, eight heuristic-based OPF methods, line faults with tripping, PSS with cyber-attack models and resilient compensators, and <strong style="color: black;">P</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> case import.</li>
+                    <li>Achieved SSSA results matching <strong style="color: black;">P</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> to within 4.3x10<sup>−8</sup>.</li>
+                    <li>Added the IEEE 39-bus and NPCC test systems and fixed machine and IBR model issues.</li>
+                    <li>Updated and improved the plot export presets and applied the style to both on-screen and exported plots.</li>
+                  </ul>
+                  [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span style="color: red; font-weight: bold;">9th October 2026</span> — <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> demo has been released with three features: PF, CPF, and OPF. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>22nd September 2026</span> — Debugged and polished the Python scripts and models, and improved the UX/UI with diagram fixes, a static PF/OPF/CPF mode, and options to export raw results as CSV and MATLAB files. Also started preparing the <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> demo for static analyses and its user manual. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>19th June 2026</span> — Completed the core features (i.e., PF, OPF, CPF, SSSA, and TS), and scripting the basic power system components such as SGs and IBRs. Also improved the GUI and GNE to provide a more intuitive and user-friendly experience. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>19th May 2026</span> — Validated AVR/PSS/AC1A/DC1A/ST1A/DC2A models, started developing dynamic models for GFL IBRs and the control platform, and rechecked PF/CPF and fixed related bugs. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>8th May 2026</span> — Continued improving and benchmarking the PF/OPF framework in <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong>. All AC/DC PF methods (NR, GS, FDLF, LM, and DC PF) now run successfully from IEEE 14 up to large PEGASE systems (1354 and 2869 buses), verifiy the results against <a href="https://matpower.org/">MATPOWER</a>. Added automatic MATPOWER <code>.m</code> file importing and conversion directly into the <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> format. Also continued CPF validation against <a href="https://matpower.org/">MATPOWER</a>/literature references, expanded OPF testing, and improved GUI workflows and GNE drag-drop execution paths. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                    <span>30th April 2026</span> Start developing dynamic models of SG and associated control devices (AVR, PSS), validated via TS and SSSA, with further verification with <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> (also thanks <span style="color: crimson;">Sorasak</span> for supporting) and PSAT. Also develop RK4, Modified Euler, and Trapezoidal IMEX solvers for TS. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                    <span>6th April 2026</span> — Tightening model checks, refining AC PF calculations, improving NR convergence, enhancing PV bus limit handling, and polishing outputs and OPF reports [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>26th March 2026</span> — Added new features to <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong>, such as CPF and PV curve analysis, also improved the GUI and overall system, fixed bugs, and started including basic dynamic models (i.e., SG and start developing IBR model) with current injection coupling, developed disturbance models, including abrupt changes within devices, faults, and tripping events, and implemented time-integration methods such as RK4, recheck the robustness of solvers, etc. Big thanks to P'Nui <span style="color: crimson;">Sorasak</span> for reviewing, providing ideas, and guiding the development. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>18th March 2026</span> — DC PF validated; finalization and benchmark testing next, followed by DC OPF development. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>11th March 2026</span> — <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> PF module is now completed, including verification with standard IEEE test systems, incorporation of a DC PF formulation and basic constraints and limits, as well as basic solvers. Also update on OPF. [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>6th March 2026</span> — The <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> project has undergone a major revision, including significant improvements to its foundational framework, structural design, GUI, and GNE, with development continued by <span style="color: crimson;">Nanthachai</span>. [<span style="color: crimson;">Tossaporn</span>]
+                </li>
+
+                <li>
+                  <span>26th October 2025</span> — Develop small-signal models for SGs and their associated control devices, such as AVR, TG, and PSS. Try to develop the models and couple their dynamics to the system through PQ injections based on the system admittance matrix, now done. Again, revisit static PF and OPF models and solvers to ensure their accuracy, flexibility, and correctness [<span style="color: crimson;">Tossaporn</span>]
+                </li>
+
+                <li>
+                  <span>27th September 2025</span> — I decide to go back and fix minor bugs in PF/OPF and ensure that the solvers are robust enough to handle problems fairly without bias during implementation. [<span style="color: crimson;">Tossaporn</span>]
+                </li>
+
+                <li>
+                  <span>1st September 2025</span> — Begin developing the OPF and remodel the related system models to support OPF calculations. Fix minor bugs in how PF calculates the objective or losses, and generalize this for all solvers [<span style="color: crimson;">Tossaporn</span>]
+                </li>
+
+                <li>
+                  <span>21th August 2025</span> — Recode major models and functions into an object-oriented structure, improve PF format export, standardize the PF objective, and generalize the objective function for the PF problem [<span style="color: crimson;">Tossaporn</span>]
+                </li>
+
+                <li>
+                  <span>15th August 2025</span> — Run into cascading errors during the full object-oriented programming conversion, pause this for now, and go back to updating the PF solver, making other solvers more robust by adding an initial-guess algorithm, and adding supervised machine learning to the new PF solver [<span style="color: crimson;">Tossaporn</span>]
+                </li>
+
+                <li>
+                 <span>14th August 2025</span> — A good time to refactor <strong style='color:black;'>P</strong><strong style='color:#3776ab;'>y</strong><strong style='color:black;'>GA</strong><strong style='color:orange;'>z</strong> into an object-oriented structure and plan for the future model, defining all core classes, enhancing solver robustness, fixing bugs along the way, and testing incrementally. [<span style="color: crimson;">Tossaporn</span>]
+               </li>
+
+                <li>
+                 <span>12th August 2025</span> — Before moving on, to make things more reusable and easier to manage, I think I should organize the functions and classes into a proper object-oriented design—it will really help with future development of <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong>. So, it is better to fix the current issues and set everything up using object-oriented programming for now [<span style="color: crimson;">Tossaporn</span>]
+               </li>
+
+                <li>
+                 <span>10th August 2025</span> — PF analysis in <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> is now complete! Still updating in case any bugs occur. Running PF in <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> now has 4 basic (GS, NR, FD, IPM) solvers, 3 stochastic (PSO, GA, SDE) solvers, and 1 intelligent-based solver (Pi-ANN, thanks to the super handy “torch” library from <a href="https://docs.pytorch.org/docs/stable/library.html" target="_blank" rel="noopener noreferrer">PyTorch</a>). Tested and verified from IEEE 3-bus all the way up to IEEE 300-bus systems. Next steps: will improve the stability of PF execution, exporting PF results, develop a conversion function for importing systems from other sources/tools, and then proceed to OPF [<span style="color: crimson;">Tossaporn</span>]
+               </li>
+
+                <li>
+                  <span>9th August 2025</span> — Run into some PF issues while trying different solvers. Thorough verification is essential, normalizing the PF objective greatly improved performance and is now complete. However, the parameters for each solver still require manual tuning, which can be somewhat subjective [<span style="color: crimson;">Tossaporn</span>]
+                </li>
+
+                <li>
+                 <span>8th August 2025</span> — PF analysis in <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> is partly done. PF are tested susing three basic algorithms, Gauss-Seidel, Newton-Raphson, and Fast Decoupled Load Flow, verified in IEEE 3-bus, 5-bus, ... up to 57-bus systems. Still, there is some more works to do to make them run more smoothly and robustly. The main GUI still runs into a few problems—like not being able to export results properly—and overall stability needs more polish. Also thinking ahead, we plan to develop a graphical network editor with a user-friendly interface  [<span style="color: crimson;">Tossaporn</span>]
+               </li>
+
+               <li>
+                 <span>6th August 2025</span> — The initial version of <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong>'s main GUI is complete. Updates will be made regularly as core functions are integrated. At this stage, I think it is applicable to focus on and revisit developing basic simulation features such as PF, OPF, QDS, SSSA, and TS [<span style="color: crimson;">Tossaporn</span>]
+               </li>
+
+               <li> <span>3rd August 2025</span> — Started developing and designing the main GUI for <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong>, [<span style="color: crimson;">Tossaporn</span>] </li>
+
+                <li> <span>30th July 2025</span> —  Kick off the <strong style="color: black;">P</strong><strong style="color: #3776ab;">y</strong><strong style="color: black;">GA</strong><strong style="color: orange;">z</strong> project! [<span style="color: crimson;">Tossaporn</span>]</li>
+
+            </ul>
+        </section>

@@ -1,0 +1,470 @@
+        <section id="Updates" style="overflow-y: scroll; height: 280pt; border: 1px solid #ccc; padding: 10px;">
+
+                <li>
+                    <span style="color: teal; font-weight: bold;">20 December 2026</span> — Added and verified both static and dynamic controllable load models, fixed for various bugs and errors. The user manual was also being updated with control block diagrams for each model in preparation for the next release. [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                    <span>10 December 2026</span> — The paper “An open-source toolbox for future grid analysis,” introducing the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> software, is now available online: <a href="https://doi.org/10.1016/j.epsr.2026.114727" target="_blank">https://doi.org/10.1016/j.epsr.2026.114727</a>.
+                </li>
+
+                <li>
+                    <span>4 December 2026</span> — The paper “An open-source toolbox for future grid analysis”, which introduces the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> software, has been accepted for publication in <a href="https://www.sciencedirect.com/journal/electric-power-systems-research" target="_blank"><em>Electric Power Systems Research</em></a>.
+                </li>
+
+                <li>
+                    <span style="color: red; font-weight: bold;">17 November 2026</span> — Released <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> Version 2.0, which supports both academic and research purposes. It comes with major updates to the user manual. [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                    <span>25 September 2026</span> — Minor update to <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> version 1.3, including bug fixes and the addition of a compensator model for PSS. The model includes four types of compensators designed to mitigate cyber threats: communication delays, false data injection, denial-of-service attacks, and control hijacking. The compensator model has also been incorporated into the Simulink library. [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                    <span>25 August 2026</span> — Initially integrate a large language model (LLM)–based intelligent assistant into <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> using <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>-specific training data and local CPU-based computing. For example, the LLM model can provide guidance on PGAz functions and answer power system theory questions, including fundamental equations and concepts for PF, OPF, CPF, SSSA, TS, and BA, identifying weak buses and reporting relevant bus quantities, etc. [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                    <span>19 July 2026</span> — Update the AC and DC bus models to support direct bus type assignment. This also allows new bus types to be added in the future. Remove the PV and PQ models to simplify the model design. [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                    <span style="color: red; font-weight: bold;">18 July 2026</span> — <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> version 1.3 has been released for educational and learning purposes. This update adds cyberthreat models, resolves major bugs, and includes a user guide manual to help users get started and data formats. [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                    <span>27 June 2026</span> — Revisit and fix FACTS device models, improve GNE network visualization, revisit and fix cyberattack/cyberthreat models, develop 3-phase static models, initiate the development of 3-phase dynamic models, develop EMT simulation for 3-phase models and integrate them with existing RMS models. [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                    <span>30 April 2026</span> — Develop new 3-phase static models for line and bus, enable 3-phase and unbalanced PF, OPF, and CPF in <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>. Verify this using IEEE benchmarks and n-bus systems. Solvers for 3-phase unbalanced PF, OPF, and CPF are optional including standard solvers such as NR, GS, FD, and IW. <span style="color: crimson;">Pannavich</span> helps out with the development. [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                    <span>25 March 2026</span> — A sparse matrix technique was applied to the Jacobian matrix in certain numerical solvers to accelerate PF, CPF, OPF, and TS. An adaptive sparsity pattern based on the actual system topology was employed to reduce computational overhead and improve robustness (e.g., mitigating convergence failures) in large-scale systems, thanks to Dr <span style="color: crimson;">Nawakun Triruttanapiruk </span> from KMUTNB. Verified using "case13659pegase" and other large systems transcoded from <a href="https://matpower.org/">MATPOWER</a>. [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                    <span style="color: red; font-weight: bold;">10 March 2026</span> — Release <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> version 1.2 for educational and learning purposes, bugs fixed, major improvement in GUI, and several models and test systems included. [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                    <span>14 February 2026</span> — Major revisions were made to <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> GUI, algorithms, model representation in <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> Library, result logging systems, etc. We also removed demo versions from the website. [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>1st January 2026 — Happy New Year 2026! <hr> </li>
+
+                <li>
+                    <span>22th December 2025</span> — Since 20 December 2025, updated versions of <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> are NO longer open-source or publicly available. Development still continues, but updates and newer versions are shared only within the team and collaborators. For learning and educational uses, we believe that <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> version 1.1 is sufficient.
+                </li>
+
+                <li>
+                  7th December 2025 — Added two tutorial videos: (i) the user-defined model and (ii) the PGAz Simulink Library (see <span style="color: blue; font-weight: bold;">Download PGAz</span>). [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>1st December 2025</span> — Improved the PGAz Simulink Library by updating icon colors (blue for DC, black for AC), adding an optional nonlinear TS with the linear TS as default, remodeling the DC fault, and fixing various bugs. [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>28th November 2025</span> — Added tutorial videos for CPF, OPF, SSSA, and TS (see <span style="color: blue; font-weight: bold;">Download PGAz</span>) [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>26th November 2025</span> — Added a tutorial video for PF analysis (see <span style="color: blue; font-weight: bold;">Download PGAz</span>), fixed minor and major bugs, and wrapped up the remaining unfinished/unverified models [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                    <span style="color: red; font-weight: bold;">3rd November 2025</span> — <strong>PGA<span style="color: orange;">z</span> v1.1</strong> has been released! This update includes several bug fixes, improved solvers and algorithms, and the addition of new and more stable models. <i>Note: TS for nonlinear DAEs is not included yet in this version — it still needs more testing to improve robustness and trade-off between computational time and simulation accuracy</i> [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>28th October 2025</span> — The following major update are made:
+                    <ul style="padding-left: 50pt;">
+                        <li> Update and correct the models and solvers for TS so they can handle large disturbances accurately (such as faults, line trips, and breaker operations) by performing time integration on a system of nonlinear DAEs. This replaces the old model, which was based on linearized DAEs and therefore only accurate for small disturbances. With this update, TS can now return more accurate responses under large disturbances. However, TS is available for both linear and nonlinear DAEs with a trade-off between computational time and simulation accuracy </li>
+
+                        <li>We are wrapping up these updates with minor and major bug fixes, model/solver verification, and adding several new models. These will be included in <strong>PGA<span style="color: orange;">z</span> v1.1</strong>, a more stable version, coming soon
+                    </ul>
+                    [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>26th October 2025</span> — Start writing and developing detailed documentation for <strong>PGA<span style="color: orange;">z</span></strong> [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>24th October 2025</span> — Add bifurcation analysis. Update/remodel the ANN-PSS and ANN-POD by including a washout filter (like that in a conventional PSS), modeling adaptive gain with ANN, and adding filter blocks between hidden layers to better show their dynamics and controller order. Can also adjust the time constants in the model. These models are referred to as "ANN-PSS Type I" and "ANN-POD Type I". [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>14th October 2025</span> — Add the equal-area criterion analysis window after running TS [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span >8th October 2025</span> — Develop an algorithm that can perform AC and DC PF simultaneously and effectively to improve accuracy and performance, and revisit and revise all models and solvers based on these conditions. Add the exponential linear unit (ELU) activation function for ANN-PSS and ANN-POD as another activation option. Also apply the concept of multi-slack and multi-area conditions for PF and OPF with new solvers to run more effectively when the system is reconfigured under these conditions. Also verify this as well [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>4th October 2025</span> — Include a tutorial video link (see <span style="color: blue; font-weight: bold;">Download PGAz</span>). Future tutorials on basic functions and features in English will also be accessible through this link [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>3rd October 2025</span> — The following major updates are made:
+
+                  <ul style="padding-left: 50pt;">
+                    <li>Revise the ANN-POD and ANN-PSS by adding a first-order washout filter and a first-order output filter. The states match the number of hidden units. We also look at using long short-term memory networks with reinforcement learning concept for alternatives of these models (thanks to <i>Wendy, N. Jarajarutouth</i> and <i>Tawan, P. Bunyanupong</i>)</li>
+
+                    <li>Revisit and reverify PV, EV, BESS, and DC-AC converter models, and incorporate/fix control platforms (thanks to <i>Klao, P. Sripaibulsup</i> and <i>First, P. Dambunma</i>)</li>
+
+                    <li>Revisit and reverify FACTS devices, and upgrade control platforms by adding grid-synchronization and resynchronization to support the connection and reconnection of IBRs and renewable sources (thanks to <i>Mai, P. Vongkichpanit</i> and <i>Pu, P. Jarusuttiruk</i>)</li>
+
+                  </ul>
+                    [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>30th September 2025</span> — Add options for activation functions in ANN-POD and ANN-PSS, which include ReLU, Tanh, Sigmoid, None (no activation function), Leaky ReLU, hyperbolic tangent, and linear [<span style='color: crimson'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span style="color: red; font-weight: bold;">29th September 2025</span> —  <strong>PGA<span style="color: orange;">z</span> v1.0</strong> is officially released! It is compatible with MATLAB 2017 through the latest versions, including the very recent version MATLAB 2025a and 2025b. <p> In <strong>PGA<span style="color: orange;">z</span> v1.0</strong>, you will find five core features—PF, OPF, QDS, SSSA, and TS—along with a range of basic and advanced power system components, the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> Simulink library, and a collection of examples. Special thanks to <i>Pu, P. Jarusuttiruk</i> for assisting with the rechecking and verification of this version. </p>[<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>28th September 2025</span> — Start developing Thailand's power system (transmission level) in <strong style='color: black;'>PGA</strong><strong style='color: orange;'>z</strong> as a prototype for future testing and validation [<span style='color: crimson'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>19th September 2025</span> — Final check prior to the release of <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> 1.0.0 [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>15th September 2025</span> — Major fix IBR and converter models: bugs and errors in the IBR model and its controls are found, and are now resolved. An option is also added to include a damping controller in the P loop, the Q loop, or in both PQ control loops of the converter control. [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>8th September 2025</span> — Remodel ANN-PSS and ANN-POD, and introduce a separate ANN training model that simplifies synchronized training of installed ANN-PODs and/or ANN-PSSs. Also, add this model into <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>-Simulink library [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>5th September 2025</span> — The following major updates are made:
+                  <ul style="padding-left: 50pt;">
+                    <li>Add measurement models</li>
+                    <li>Add EV-specific battery models</li>
+                    <li>Add simple/basic control platforms for GFM and GFL</li>
+                    <li>Add seperated MPPT algorithms for wind and PV</li>
+                    <li>Add Basic MPC and fuzzy logic controllers</li>
+                    <li>Add separated small disturbances (impulse, step, sine, or user-defined) that can be applied internally to the models</li>
+                    <li>Review all models to update connection port types and make sure everything works correctly</li>
+                  </ul> <i>These developments are still under review and are not included in <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> 1.0.0 yet, but are expected in the next version.</i> [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>29th August 2025</span> —  Now it is time to finish and tidy up the code, fix small and major bugs, debug, and give all solvers, algorithms, and models a final check to get ready for the release of <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> 1.0.0 [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>27th August 2025</span> — Disturbances like step and impulse inputs are now built as separate object-oriented classes and added to the Simulink library, instead of being embedded in the model. This makes it easier to use different types of disturbances with different models and state variables, and also improves how this disturbance connections are handled in the Simulink library [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>24th August 2025</span> — Enable the QDS to simulate system reconfiguration events by modeling breakers, lines, generators, renewables, IBRs, and other related devices (if applicable) with on/off statuses that operate according to a defined time schedule [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>19th August 2025</span> — Enhance the QDS GUI, and add the 3D plot to visualize PF, CPF, and OPF in three dimensions. Additionally, fix the model’s connectivity in the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> Simulink Library [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>16th August 2025</span> — Revisit the wind and solar PV models and improve their dynamics so they can link smoothly with the converter model, verify in SSSA and plan to further check their transient response in TS [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>10th August 2025</span> — Enhance the usability of the user-defined GUI to make it more accessible and easier to extend and develop custom models. [<span style='color: crimson;'>Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>9th August 2025</span> — Wrapping up the main GUI for <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> 1.0.0, and also checking compatibility with MATLAB 2025a [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>7th August 2025</span> — Add a stochastic solar PV power model with cloud cover uncertainty to PV model for QDS [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>6th August 2025</span> — <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> now includes support for the QDS feature, with the main GUI capable of presenting corresponding results and is suitable for long-term analysis. QDS-related variables, parameters, and functions are updated and added in generator and load models. Additionally, a new 3D visualization for PF, CPF, and OPF results is added in the main GUI to provide a more comprehensive understanding of the results [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>4th August 2025</span> — Add basic randomization functions and key parameter settings into generator and load models to enable QDS analysis; implement a dedicated QDS function and incorporate QDS into the main GUI [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>29th July 2025</span> — Develop dynamic models of GFL control that incorporate three modes—PQ, droop control, and VSG-based—and implement a mechanism for selecting among these modes within the GFL framework. Additionally, verify the correctness and functionality of these implementations [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>23th July 2025</span> — Enhance functionalities and models in <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>:
+                  <ul style="padding-left: 50pt;">
+                    <li>
+                      Enable use of CPF and OPF results as initial conditions for SSSA and TS analyses
+                    </li>
+                    <li>
+                      Update static models of FACTS devices (SVC Type I and Type II, TCSC, STATCOM, and UPFC), PV and EV systems, and DC-AC / AC-DC / DC-DC converters for PF and OPF studies
+                    </li>
+                    <li>
+                      Revisit the state-space equations and formulate the linearized ANN-based PSS model for further use in SSSA and TS.
+                    </li>
+                    <li>
+                      Initiate modeling of HVDC and multi-terminal HVDC systems
+                    </li>
+                  </ul>
+                  [<span style="color: crimson;">Sorasak</span>]
+                </li>
+
+                <li>
+                  <span>22th July 2025</span> — Start developing a quasi-dynamic simulation (QDS) module for analyzing slow dynamic behavior. Also revise the representative icons used for model visualization in the PGAz library.
+                </li>
+
+                <li>
+                  <span>12th July 2025</span> — Develop a GUI for creating user-defined models.
+                </li>
+
+                <li>
+                     <span>1st July 2025</span> — Kick off three main projects:<ul style="padding-left: 50pt;">
+                    <li>
+                      Develop FACTS device models for renewable energy systems and IBRs
+                    </li>
+                    <li>
+                      Develop solar-powered EV system
+                    </li>
+                    <li>
+                      Develop ANN-based PSS/POD for SG/IBRs
+                    </li>
+                  </ul>
+                </li>
+
+                <li>
+                    <span>27th June 2025</span> — Add a "user-defined model" feature that allows users to add or define new state and algebraic variables within the original model.
+                </li>
+
+                <li>
+                  <span>4th June 2025</span> — The following updates are made:
+                  <ul style="padding-left: 50pt;">
+                    <li>
+                      Apply the concept of multiple slack buses for GFM IBRs in systems with more than one slack bus. Now,
+                      <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> can solve both the PF and OPF problems under this configuration.
+                    </li>
+                    <li>
+                      GFM IBRs can operate as reference units or slack buses in multi-area systems and coordinate effectively
+                      with other GFM and GFL resources. The OPF constraints for GFM and GFL units are incorporated accordingly.
+                    </li>
+                    <li>
+                      Initiate developing intelligent, neural network-based PSS and POD for SG and IBR.
+                    </li>
+                    <li>
+                      Incorporate a learning-based PSO solver to effectively address complex OPF problems with nonlinear constraints arising from the integration of GFL and GFM resources.
+                    </li>
+
+                  </ul>
+                </li>
+
+                <li>
+                   <span>23th May 2025</span> — The following updates are made:
+                    <ul style="padding-left: 50pt;">
+                        <li>
+                           Revise the models to enable individual selection of OPF constraints.
+                        </li>
+                        <li>
+                            Add adaptive algorithms/solvers for more effectively handling nonlinear OPF problems.
+                        </li>
+                        <li>
+                            Implement slight improvements, bug fixes, and GUI enhancements for the latest version of the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> demo.
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                   <span>9th May 2025</span> — The following updates are made:
+                    <ul style="padding-left: 50pt;">
+                        <li>
+                            Add a feature that allows users to define their own input for PSS using state and system variables, with support for wide-area input signals.
+                        </li>
+
+                        <li>
+                            Start developing a POD and integrate its input signal into the control loops of IBRs operating in both GFM and GFL modes.
+                        </li>
+
+                        <li>
+                            Start developing dynamic models for switches and breakers.
+                        </li>
+
+                        <li>
+                            Minor improvements are made to the @Class files to enable easier handling of dynamic models.
+                        </li>
+                     </ul>
+                </li>
+
+                <li>
+                   <span>8th May 2025</span> — Add new OPF constraints for GFL and GFM units. Start developing a feature that allows GFM units to act as slack buses, also try to develop model that can support both single and multiple slack bus configurations.
+                </li>
+
+                <li>
+                   <span>5th May 2025</span> — Develop an IBR model with a selectable control mode (grid-forming (GFM) or grid-following (GFL) mode), and verify it in PF (GFM and GFL properties), SSSA, and TS (Effects of GFM and GFL controls).
+                </li>
+
+                <li>
+                   <span>30th April 2025</span> — The following updates are made:
+                    <ul style="padding-left: 50pt;">
+                        <li>
+                            Add feature that can compute PQ injection from IBRs, including compatibility with EVs and future integration of other devices.
+                        </li>
+                        <li>
+                            Introduce two additional methods for solving OPF, i.e., Bee Algorithm and Ant Colony Optimization for flexible system-specific optimization.
+                        <li>
+                            Improve PF, OPF, SSSA report formats, GUI interfaces, and using command-line usage.
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                   <span style="color: red; font-weight: bold;">26th April 2025</span> — <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> demo version for small-signal stability analysis and time-domain simulation, is now released! <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> demo is compatible with MATLAB 2024. We hope you enjoy using this demo and exploring its features. Your feedback is invaluable to us – please share your thoughts!
+                </li>
+
+                 <li>
+                   <span>1st April 2025</span> — Fix bugs and prepare for the release of a new Demo version with SSSA.
+                </li>
+
+                <li>
+                  17th March 2025 — Develop GUI for SSSA and TS.
+                </li>
+
+                <li>
+                   7th March 2025 — Finish verifying SG, AVR, TG, PSS, and IBR models. Integrate SG, AVR, TG, PSS, and IBR into <span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span>-Simulink library. Add SSSA and TS functions in <span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span> GUI.
+                </li>
+
+                <li>
+                   28th February 2025 — Model IBR in grid-following mode, add a phase-locked loop (PLL) for IBRs. Also verify PLL in SSSA and TS.
+                </li>
+
+                <li>
+                   25th February 2025 — The following updates are made:
+                    <ul style="padding-left: 50pt;">
+                        <li>Finish verifying SG, AVR, TG, and PSS in SSSA and TS</li>
+                        <li>Initially, develop the first-order delay for the PSS model.
+                        <li> Create a new delay @Class used for controller @Class.</li>
+                        <li>Verify the 4th-order IBR in SSSA and TS</li>
+                        <li>Start developing a new @Class for a symmetric fault model for TS</li>
+                        <li>Start verifying SG, AVR, TG, IBR, and PSS models in multi-machine systems</li>
+                    </ul>
+                </li>
+
+                <li>
+                   22th February 2025 —Develop automatic tuning algorithms that enable users to determine optimal PSS parameters.
+                </li>
+
+                <li>
+                    18th February 2025 — Add PSS Tyep II and initially verify in SSSA.
+                </li>
+
+                <li>
+                    16th February 2025 — Add AVR Type I and Type II and verify them in SSSA.
+                </li>
+
+                <li>
+                    14th February 2025 — Develop a consecutive perturbation function applied to the state/output/other variables to verify the SSSA model, observe the system's time-domain response, and perform an initial stability assessment.
+                </li>
+
+                <li>
+                    12th February 2025 — Verify IBR model in standard test systems.
+                </li>
+
+                 <li>
+                    11th February 2025 — Incorporate dynamic model of a 4th-order IBR for SSSA and TS.
+                </li>
+
+                 <li>
+                    10th February 2025 — Add three additional numerical integration solvers (Crank-Nicolson, Adams-Bashforth, and RK45) methods for solving time-domain response.
+                </li>
+
+                 <li>
+                    10th February 2025 — Add three numerical integration solvers (Euler's, 4th-order Runge-Kutta, and ODE45 methods) for solving time-domain response.
+                </li>
+
+                <li>
+                    8th February 2025 — Start verifying synchronous machine models, AVR, and TG and comparing with <a href="http://faraday1.ucd.ie/software.html">PSAT</a> and <a href="https://psapublishing.com/toolbox.htm">PST</a>.
+                </li>
+
+                <li>
+                    4th February 2025 — Verify synchronous generator models in single-machine infinite-bus, and two-are four-machine systems.
+                </li>
+
+                <li>
+                    29th January 2025 — Update small-signal models for 2nd, 3rd, 4th, 5th, 6th, and 8th-order synchronous generators with AVR and TG models. Enhance compatibility for integration with the <span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span>-Simulink library. Generate a new @Class to analyze SSSA and work with command-line usage.
+                </li>
+
+                <li>15th January 2025 — The following updates are made:
+                    <ul style="padding-left: 50pt;">
+                        <li>
+                            Incorporate dynamic modeling of generators and other components, and start developing the SSSA function to evaluate system dynamics and stability.
+                        </li>
+                        <li>
+                           For OPF analysis, new constraints considering microgrid components are added.
+                        </li>
+                        <li>
+                            Resolve existing bugs and improve the visualization of the models.
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                    14th January 2025 — Initiate modeling new @Class for microgrid components such as controllable load, hydrogen electrolyzer, solar-powered rooftop load, distribution lines, and solar-powered electric vehicles.
+                </li>
+
+                <li>
+                    12th January 2025 — Developing <span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span>-Simulink library has been completed, including basic models for simulations of PFs and OPFs. <span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span> now features a user-friendly interface and graphical network editor in Simulink.
+                </li>
+
+                <li>
+                    11th January 2025 — Tasks from 10th January 2025 have been completed. Currently verifying their correctness and checking for any errors (if any) to ensure that the conversion process is accurate and compatible.
+                </li>
+
+                <li>
+                    10th January 2025 — Develop a script to convert the [.slx] file (<strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>-Simulink library) back into [.m] file for further analysis within the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> GUI interface.
+                </li>
+
+                <li>4th January 2025 — More updates are made:
+                    <ul style="padding-left: 50pt;">
+                        <li>Initiate modeling on the DC side and converters to enable analyses using <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>, which can account for effects on both the DC and AC sides.</li>
+                        <li>Integrate of these models into the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>-Simulink library for user interface.</li>
+                    </ul>
+                </li>
+                <li>4th January 2025 — The following updates are made:
+                    <ul style="padding-left: 50pt;">
+                        <li>Utilize @Class to create the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> model.</li>
+                        <li>Create a dedicated <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> domain.</li>
+                        <li>Create <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>-Simulink library</li>
+                        <li>Enable seamless connection of <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> components in Simulink.</li>
+                    </ul>
+                </li>
+
+                <li>1st January 2025 — Happy New Year 2025! <hr> </li>
+                <li>22nd December 2024 — Fixed bugs in PF constraints that affected results in terms of reactive power and resolved issues with the interpretability of PF results, also continue developing the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> Simulink library for the user interface.</li>
+                <li>10th December 2024 — Develop a <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> data conversion tool to automatically transform <a href="https://matpower.org/">MATPOWER</a> data format into <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> format, done.</li>
+                <li>9th December 2024 — Develop and integrate models of inverter-based resources (IBRs), including wind generators, solar photovoltaic systems, electric vehicles, and battery energy storage systems, for PF analysis.</li>
+                <li>4th December 2024 — Initiate the development of the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> library to assist users in modeling systems and their components in Simulink.</li>
+                <li><span style="color: red; font-weight: bold;">1st December 2024</span> — <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> demo version is now released for PF and OPF analyses! <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> demo is compatible with MATLAB 2024. We hope you enjoy using this demo and exploring its features. Your feedback is invaluable to us – please share your thoughts!</li>
+                <li>30th November 2024 — Currently fixing bugs before releasing the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> demo version with the PF feature. Stay tuned for the upcoming release!</li>
+                <li>20th November 2024 — Converting large-scale systems, including 1354_peg, 1888_rte, 3022_goc, 4917_goc, and 6515_rte from <a href="https://matpower.org/">MATPOWER</a>, into the PGAz format, followed by performing PF and OPF verification on these systems.</li>
+                <li>Mid of November 2024 — Released PGAz Part I with PF and OPF features, enabled command-line usage for PF and OPF, fixed related bugs, and initiated the development of a custom solver with constraints for PF and OPF problems.</li>
+                <li>End of October 2024 — Other PF and OPF bugs have been fixed.</li>
+                <li>Mid of October 2024/2 — Verified PF and OPF against IEEE benchmark test cases successfully completed.</li>
+                <li>Mid of October 2024/1 — The IEEE benchmark data has been converted and used to validate our PF and OPF solutions.</li>
+                <li>October 2024 — Optimal Power Flow (OPF) was initially developed for <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>, with both minor and major bug fixes implemented. Furthermore, ten fundamental constraints have been formulated for OPF problems, with alternative approaches provided for selecting these constraints.</li>
+                <li>September 2024 — Various solvers have been developed to address the PF problems, and they have been successfully implemented.</li>
+                <li>August 2024 — Power Flow (PF) was initially developed for <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>.</li>
+                <li>End of July 2024 — Persistent errors and bugs occurred repeatedly, causing ongoing issues.</li>
+                <li>Mid of July 2024 — Developing a Graphical User Interface (GUI) of <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> started here</li>
+                <li>July 2024 — Kick off the <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong> project!</li>
+            </ul>
+        </section>

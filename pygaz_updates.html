@@ -2,7 +2,19 @@
             <ul style="padding-left: 50px;">
 
                 <li>
-                  <span style="color: teal; font-weight: bold;">8th December 2026</span> — The updates included:
+                  <span style="color: teal; font-weight: bold;">24th December 2026</span> — The updates included:
+                  <ul style="margin-left: 20px; padding-left: 20px;">
+                    <li>Developed hybrid EMT–RMS simulation supporting balanced and unbalanced faults across EMT and RMS zones.</li>
+                    <li>Expanded three-phase dynamic models to cover synchronous machines (AVR, PSS, and turbine-governor), GFL/GFM converters, FACTS, wind, PV, BESS, EV, induction motors, SOFC, and VSC-HVDC.</li>
+                    <li>Improved EMT–RMS interfacing and numerical accuracy using a two-frequency Norton equivalent, adaptive boundary capacitance, one-cycle DFT phasor extraction, and precise fault timing.</li>
+                    <li>Conducted 108 hybrid simulation tests on the WSCC 9-bus system and validated hybrid EMT–RMS and pure EMT results against MATLAB/Simulink SPS on the IEEE 39-bus system.</li>
+                    <li>Extended hybrid simulations to the IEEE 68-bus system with renewable integration and unbalanced faults; completed PF, OPF, CPF, SSSA, and TS analyses through a unified API.</li>
+                  </ul>
+                  [<span style="color: crimson;">Nanthachai</span>]
+                </li>
+
+                <li>
+                  <span>8th December 2026</span> — The updates included:
                   <ul style="margin-left: 20px; padding-left: 20px;">
                     <li>Improved the dynamic simulation capabilities by integrating sparse Jacobians for small-signal stability and time-domain simulations.</li>
                     <li>Expanded the component models to cover synchronous machines, excitation systems, PSS, and turbine-governor systems, and validated them against PSAT and <strong style="color: black;">PGA</strong><strong style="color: orange;">z</strong>. Also started developing induction motor models.</li>

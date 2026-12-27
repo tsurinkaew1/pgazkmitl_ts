@@ -1,619 +1,172 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="News & Announcements - Master's and Ph.D. Positions in PSDSC Laboratory">
-        <title>News & Announcements - PSDSC Laboratory</title>
-        <style>
-            /* General */
-            * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-            body { background-color: #f0f4f8; color: #333; line-height: 1.5; }
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academic Positions in PSDSC Research Center">
+    <title>Academic Positions in PSDSC Research Center</title>
 
-            /* Header */
-            header { background-color: #003366; color: #fff; padding: 20px 0; text-align: center; }
-            header h1 { font-size: 2.5em; }
+    <style>
+        /* General */
+        * {margin: 0;padding: 0;box-sizing: border-box;font-family: Arial, sans-serif;}
+        body {background-color: #f0f4f8;color: #333;line-height: 1.5;}
 
-            /* Main Container */
-            .container { max-width: 1300px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        /* Header */
+        header {background-color: #003366;color: #fff;padding: 20px 15px;display: flex;flex-direction: row;justify-content: center;align-items: center;gap: 25px;white-space: nowrap;width: 100%;}
+        header h1 {font-size: 1.5em;font-weight: bold;}
+        header p {font-size: 0.9em;}
 
-            /* News List */
-            .news-list { list-style-type: decimal; padding-left: 20px; }
-            .news-list li { background-color: #003366; color: white; padding: 10px; margin: 10px 0; border-radius: 5px; cursor: pointer; font-size: 18px; transition: background-color 0.3s, transform 0.2s; }
-            .news-list li:hover { background-color: #0056b3; transform: scale(1.01); }
+        /* Navigation */
+        nav {background-color: #003366;text-align: center;padding: 10px 0;display: flex;flex-wrap: nowrap;justify-content: center;align-items: center;gap: 5px;width: 100%;margin: auto;overflow-x: auto;}
+        nav a {color: #fff;margin: 0 15px;text-decoration: none;font-weight: bold;font-size: 1.25em;white-space: nowrap;}
+        nav a:hover {color: #fff;text-decoration: underline;}
 
-            /* Popup Styles */
-            .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1000; display: none; }
-            .popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 75%; height: 75%; background-color: white; padding: 20px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); overflow-y: auto; z-index: 1001; display: none; }
-            .popup .btn-close { background-color: #0056b3; color: white; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-size: 16px; border: none; margin-top: 10px; }
-            .popup h2 { color: blue; }
-            .popup .btn-close:hover { background-color: #0056b3; }
+        /* Main Container */
+        .container {max-width: 1300px;margin: 20px auto;padding: 20px;background-color: #fff;border-radius: 8px;box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);}
+        .container h2 {color: blue;margin-bottom: 12px;}
+        .container h3 {margin-top: 10px;margin-bottom: 5px;}
+        .container ul {padding-left: 50px;}
+        .container ul li {margin-bottom: 0;}
+        .container a {color: #0056b3;}
+        .container a:hover {color: #003366;}
 
-            /* Indentation for Bullet Points */
-            .popup ul { padding-left: 50px; }
-            .popup ul li { margin-bottom: 0px; }
+        /* Tablet and Smartphone */
+        @media screen and (max-width: 1100px) {
+            header {flex-wrap: wrap;white-space: normal;gap: 8px;text-align: center;}
+            header h1 {font-size: 1.5em;}
+            header p {font-size: 0.9em;}
+        }
 
-            /* Navigation */
-            nav { background-color: #003366; text-align: center; padding: 10px 0; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 5px; width: 100%; margin: auto; overflow-x: auto; }
-            nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; font-size: 1.25em; white-space: nowrap; }
-            nav a:hover { color: #fff; text-decoration: underline; }
+        @media screen and (max-width: 768px) {
+            nav a {font-size: 1em;margin: 5px 8px;}
+            .container {margin: 10px;padding: 15px;}
+        }
 
-            /* Tablet and Smartphone */
-            @media screen and (max-width: 768px) {
-                nav a { font-size: 1em; margin: 5px 8px; }
-            }
+        /* Smartphone */
+        @media screen and (max-width: 550px) {
+            nav {gap: 2px;padding: 8px 5px;justify-content: flex-start;}
+            nav a {font-size: 0.95em;margin: 4px 7px;}
+            .container ul {padding-left: 30px;}
+        }
+    </style>
+</head>
 
-            /* Smartphone */
-            @media screen and (max-width: 550px) {
-                nav { gap: 2px; padding: 8px 5px; justify-content: flex-start; }
-                nav a { font-size: 0.95em; margin: 4px 7px; }
-            }
-        </style>
-    </head>
+<body>
 
-    <body>
+    <!-- Header -->
+    <header>
+        <h1>Power System Dynamics, Stability, and Control (<strong>PSDSC</strong>) Research Center</h1>
+        <p>Room: 407/2, Building: ECC, King Mongkut's Institute of Technology Ladkrabang (<strong>KMITL</strong>), Bangkok 10520, Thailand</p>
+    </header>
 
-        <header>
-            <h1>Power System Dynamics, Stability, and Control (<strong>PSDSC</strong>) Research Center</h1>
-            <p>Room: 407/2, Building: ECC, King Mongkut's Institute of Technology Ladkrabang (<strong>KMITL</strong>), Bangkok 10520, Thailand</p>
-        </header>
+    <!-- Navigation -->
+    <nav>
+        <a href="about_us.html" target="_blank">About Us</a>
+        <a href="index.html" target="_blank">Software</a>
+        <a href="our_team.html" target="_blank">Our Team</a>
+        <a href="publications.html" target="_blank">Publications</a>
+        <a href="team_activity.html" target="_blank">Team Activity</a>
+        <a href="announcement.html" target="_blank">News &amp; Announcements</a>
+        <a href="assignment.html" target="_blank">Submit Assignment</a>
+    </nav>
 
-        <nav>
-            <a href="about_us.html" target="_blank">About Us</a>
-            <a href="index.html" target="_blank">Software</a>
-            <a href="our_team.html" target="_blank">Our Team</a>
-            <a href="publications.html" target="_blank">Publications</a>
-            <a href="team_activity.html" target="_blank">Team Activity</a>
-            <a href="announcement.html" target="_blank">News & Announcements</a>
-            <a href="assignment.html" target="_blank">Submit Assignment</a>
-        </nav>
+    <!-- Main Content -->
+    <div class="container">
 
-        <div class="container">
-            <ol class="news-list">
-                <li style="cursor: not-allowed; pointer-events: none;">
-                    [Date 01-May-2025] Senior Project Topics for 4th-Year Electrical Engineering Students (1/2569) <span style="color:red;">[Applications are closed]</span>
-                </li>
+        <h2>Academic Positions in PSDSC Research Center</h2>
 
-                <li style="cursor: not-allowed; pointer-events: none;">
-                    [Date 14-Feb-2025] Senior Project Topics for 4th-Year Electrical Engineering Students (1/2568) <span style="color:red;">[Applications are closed]</span>
-                </li>
+        <p>
+            We are excited to announce opportunities for motivated students to join our
+            <strong>PSDSC</strong> Research Center for advanced research in cutting-edge
+            areas of power system dynamics, stability, and control.
+        </p>
 
-                <li onclick="showPopup('popup1')">
-                    [Date 02-Jan-2025]  Academic Positions in the PSDSC Research Center <span style="color:#00FF00;">[Applications are open]</span>
-                </li>
-            </ol>
+        <br>
 
-            <br>
-        </div>
+        <!-- Position Details -->
+        <h3>Position Details</h3>
+        <ul>
+            <li>Senior/junior project (<span style="color: green;">available</span>)</li>
+            <li>Research Assistant (<span style="color: green;">available</span>)</li>
+            <li>Full-time Master's and D.Eng./Ph.D. opportunities (<span style="color: green;">available</span>)</li>
+            <li>Part-time Master's and D.Eng./Ph.D. opportunities (<span style="color: green;">available</span>)</li>
+        </ul>
 
-        <!-- Popup Modal -->
-        <div class="popup-overlay" id="popup-overlay"></div>
+        <br>
 
-        <!-- Popup 3 -->
-        <div class="popup" id="popup3">
-            <h2>Senior Project Topics for 4th-Year Electrical Engineering Students (2026/2569) </h2>
+        <!-- Research Areas -->
+        <h3>Research Areas</h3>
+        <ul>
+            <li>Power system dynamics, stability, and control of modern power systems and microgrids</li>
+        </ul>
 
-            <br>
-            <p>
-                We are excited to announce a range of challenging and innovative project topics available at the <strong>PSDSC</strong> Research Center, Building ECC Room 407/2, KMITL. These topics cover cutting-edge areas of power systems and smart grids, renewable energy integration, and advanced simulation techniques. The Electrical Engineering students at <strong>KMITL</strong> are encouraged to explore these opportunities and contribute to the development of innovative technologies and solutions in the field of power system dynamics, stability, and control.
-            </p>
+        <br>
 
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#1</u> <strong>Flexible Monitoring and Control Platforms for Reconfigurable Microgrids</strong> (<span style="color: green;">available</span>) </h3>
-
-            <br>
-            <p>This project focuses on developing a flexible monitoring platform (FMP) for reconfigurable microgrids (MGs), which consists of cyber, control, and physical layers. Cyber threat models will be mathematically modeled and are used to test the FMP's performance. The developed platform can collect data from reconfigurable MGs to support control layers even when the system topology is changed. This platform is designed as a control center with intelligent algorithms (i.e., damping stabilizers, state-of-the-art control, neural network, etc.) to detect network changes and reconstruct compromised data. After verification, the complete model will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool, for further analyses and educational purposes.</p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#2</u> <strong>An Automatic Following/Forming Framework for Inverter-Based Resources</span> </strong> (<span style="color: red;">unavailable</span>) </h3>
-
-            <br>
-            <p>This project develops a framework that allows inverter-based resources (IBRs) to automatically switch between grid-forming (GFM) and grid-following (GFL) modes based on grid conditions. First, a basic mathematical model for the control platform of IBRs (in either GFM or GFL mode) is developed through scripting. Then, the control framework is developed to dynamically adapt based on system conditions, considering the ability to form or follow the grid. The verification is comprehensively performed using small-signal stability analysis and time-domain simulations to ensure the validity of the models under various grid conditions. The verification is performed in a low-inertia/islanded microgrid with several forming units including changes in grid topology and high penetration of IBRs or other energy resources. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analysis and educational purpose. </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#3</u> <strong>Communication Modeling for Cyber-Physical Power Systems</span> </strong> (<span style="color: green;">available</span>) </h3>
-
-            <br>
-            <p>This project focuses on modeling communication in cyber-physical power systems. The models include signal monitoring, analysis, and identification of communication issues. It also covers potential cyber threats that may affect system performance. The main goal is to detect, fix, and prevent these issues to ensure reliable control and monitoring of power grids. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analyses and educational purposes. </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#4</u> <strong>Power Flow Solutions in Unbalanced Grid Conditions</span></strong> (<span style="color: green;">available</span>) </h3>
-
-            <br>
-            <p>This project addresses the development of power flow algorithms under unbalanced operating conditions, which are increasingly prevalent in modern distribution systems due to high penetration of single-phase distributed energy resources and asymmetrical loads. The mathematical framework involves solving sets of nonlinear algebraic equations derived from the unbalanced network models. The study will explore three-phase unbalanced load flow models, incorporating detailed representations of distribution transformers, voltage regulators, and line configurations. Advanced solution strategies will be proposed to enhance convergence and computational efficiency. The validated methods will be tested across various IEEE benchmarks. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analyses and educational purposes. </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#5</u> <strong>Approaches to Islanding Detection and Optimal Power Flow Solutions in Modern Reconfigurable Power Systems</strong> (<span style="color: green;">available</span>) </h3>
-
-            <br>
-            <p>
-                In modern power systems, the high penetration of distributed energy resources presents challenges such as unintentional islanding and unstable operation, highlighting the need for effective detection and power flow solutions. This project addresses these challenges by developing methods that enhance system flexibility while mitigating the risks associated with low stability and unexpected disconnections. The study will evaluate passive, active, and communication-based islanding detection techniques, focusing on sensitivity, reliability, and implementation complexity. In parallel, numerical and optimization-based power flow methods will be developed to manage frequent changes in system topology and loading conditions. Verification will be conducted primarily using quasi-dynamic simulation, accounting for uncertainties in the connection and disconnection of system elements. The outcomes are expected to improve both detection accuracy and the operational performance of optimal power flow solutions in dynamic scenarios. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analyses and educational purposes.
-            </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#6</u> <strong>Advanced Time Integration Techniques for Dynamic Simulation of Inverter-Based Power Systems</strong> (<span style="color: green;">available</span>) </h3>
-
-            <br>
-            <p>
-                The use of inverter-based resources (IBRs) is rapidly increasing in modern power systems. These resources significantly alter system dynamics and introduce fast responses that are often difficult to capture. Conventional time-domain integration methods face challenges with accuracy and speed, particularly in large or stiff systems. They also struggle to represent both short-term and long-term dynamics within a single framework, which can result in missing important behaviors or producing very slow simulations. This project will develop new numerical time integration methods to address these issues. The proposed methods will improve numerical stability, accurately capture fast transients, and represent long-term system responses more effectively. The focus will be on achieving both efficiency and accuracy in large and complex networks. Performance will be evaluated against existing approaches through test cases involving fault events, system changes, and medium-to-long-term dynamic scenarios. Verification will rely on simulations using the developed solver, demonstrating that the new integration methods are more suitable for analyzing time responses in systems with high penetration of IBRs. Once validated, the proposed solvers will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analyses and educational purposes.
-            </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#7</u> <strong>To be decided ...</span></strong> </h3>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#8</u> <strong>To be decided ...</span></strong> </h3>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><em>Please note that the project topics are not limited to the ones listed above. Although topics within the power system field are welcome, we encourage you to discuss your ideas with our team to evaluate the feasibility of the project.</em></h3>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3>How to Apply</h3>
-            <ul>
-                <li>Send your CV and a brief statement of research interests in each topic to:</li>
+        <!-- Who Should Apply -->
+        <h3>Who Should Apply?</h3>
+        <ul>
+            <li>Students or researchers passionate about:
                 <ul>
-                    <li>
-                        Dr. Tossaporn Surinkaew: <a href="mailto:tossaporn.su@kmitl.ac.th" style="color: #0056b3;">tossaporn.su@kmitl.ac.th</a>
-                    </li>
-                    <li>
-                        Professor Dr. Issarachai Ngamroo: <a href="mailto:issarachai.ng@kmitl.ac.th" style="color: #0056b3;">issarachai.ng@kmitl.ac.th</a>
-                    </li>
+                    <li>Grid stability with distributed energy resources</li>
+                    <li>Intelligent AI-based frameworks for distributed controllable resources</li>
+                    <li>Data-driven control for inverter-based resources</li>
+                    <li>Renewable energy integration</li>
+                    <li>Harmonic reduction techniques in inverter-based resources</li>
+                    <li>Monitoring and advanced control strategies for modern power systems</li>
+                    <li>Developing open-source software for analyzing dynamics and stability of modern power grids.</li>
                 </ul>
-            </ul>
-            <br>
+            </li>
+            <li>Require background in Electrical Engineering, Power Systems, Energy Systems, or a related field</li>
+            <li>Require strong analytical and programming skills (MATLAB, Python, or equivalent)</li>
+        </ul>
 
-            <button class="btn-close" onclick="closePopup()">Close</button>
-        </div>
+        <br>
 
-        <!-- Popup 2 -->
-        <div class="popup" id="popup2">
-            <h2>Senior Project Topics for 4th-Year Electrical Engineering Students (2025/2568) </h2>
+        <!-- Funds and Scholarships -->
+        <h3>Funds and Scholarships</h3>
+        <p>
+            For Master degree, Ph.D., and research assistant, you may further discuss the
+            availability of fully-funded for tuition and living expenses (depending on position).
+        </p>
 
-            <br>
-            <p>
-                We are excited to announce a range of challenging and innovative project topics available at the <strong>PSDSC</strong> Research Center, Building ECC Room 407/2, KMITL. These topics cover cutting-edge areas of power systems and smart grids, renewable energy integration, and advanced simulation techniques. The Electrical Engineering students at <strong>KMITL</strong> are encouraged to explore these opportunities and contribute to the development of innovative technologies and solutions in the field of power system dynamics, stability, and control.
-            </p>
+        <br>
 
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
+        <p>
+            🔗 <a href="https://kris.kmitl.ac.th/news/research-funding/" target="_blank" rel="noopener noreferrer">Click here for further information on funding and scholarships [KRIS]</a>
+        </p>
 
-            <h3><u>Topic#1</u> <strong>Advanced Modeling of Flexible AC Transmission Systems for Renewable Energy Resources</strong> (<span style="color: red;">unavailable</span>) </h3>
+        <br>
 
-            <br>
-            <p>
-                This project focuses on developing advanced models for flexible AC transmission systems (FACTS) to improve the integration of renewable energy (RE) into modern power grids. The project will begin with studying and scripting basic FACTS devices, followed by verification through power flow analysis, small-signal stability assessment, and time-domain simulation. The developed FACTS devices designed for RE integration will be developed and tested in low-inertia grids to demonstrate their effectiveness. The FACTS models created in this project will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool, for further analyses and educational purposes.
-            </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#2</u> <strong>Flexible Monitoring and Control Platforms for Reconfigurable Microgrids</strong> (<span style="color: green;">available</span>) </h3>
-
-            <br>
-            <p>This project focuses on developing a flexible monitoring platform (FMP) for reconfigurable microgrids (MGs), which consists of cyber, control, and physical layers. Cyber threat models will be mathematically modeled and are used to test the FMP's performance. The developed platform can collect data from reconfigurable MGs to support control layers even when the system topology is changed. This platform is designed as a control center with intelligent algorithms (i.e., damping stabilizers, state-of-the-art control, neural network, etc.) to detect network changes and reconstruct compromised data. After verification, the complete model will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool, for further analyses and educational purposes.</p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#3</u> <strong>Modeling of AI-Based Controllers to Support Future Grid Stability</strong> (<span style="color: red;">unavailable</span>) </h3>
-
-            <br>
-            <p>This project focuses on scripting AI-based controllers to improve grid stability. The controllers are modeled using different types of artificial neural networks (ANNs). These ANNs can be applied to both conventional generators and inverter-based resources. The controllers, modeled using ANNs, can automatically train themselves by collecting data from various operating conditions and adjust to critical situations accordingly. After that the stability of the system with AI-based controllers is verified through small-signal stability analyses and time-domain simulations. Once completed, they will be integrated to our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool, for further analyses and educational purposes.</p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#4</u> <strong>Advanced Modeling of Grid-Scale Electric Vehicles (<span style="color: green;">available</span>)</strong> </h3>
-            <br>
-
-            <p>This project develops advanced models for microgrid(MG)-scale electric vehicle (EV) fleets using mathematical scripting in MATLAB. The models focus on the interactions between EVs and power grids, specifically on optimal power flow and small-signal stability. They include key control functions for both EV-side and grid-side converters, allowing precise management of power exchange. The developed models will be integrated with MG-scale storage systems and/or solar photovoltaics to share their benefits with the grid. The models integrate various charging and discharging modes, such as vehicle-to-grid (known as <i>V2G</i>), vehicle-to-load (known as <i>V2L</i>), and unidirectional charging (known as <i>V1G</i>). Moreover, the grid-side converter can be modeled in either forming or following mode, depending on the grid's needs. Demand-side control strategies, such as DC bus and state-of-charge management, are also incorporated to improve grid stability and ensure reliable operation as penetration of inverter-based resource increases. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analysis and educational purpose.</p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#5</u> <strong>An Automatic Following/Forming Framework for Inverter-Based Resources</span> </strong> (<span style="color: green;">available</span>) </h3>
-
-            <p>This project develops a framework that allows inverter-based resources (IBRs) to automatically switch between grid-forming (GFM) and grid-following (GFL) modes based on grid conditions. First, a basic mathematical model for the control platform of IBRs (in either GFM or GFL mode) is developed through scripting. Then, the control framework is developed to dynamically adapt based on system conditions, considering the ability to form or follow the grid. The verification is comprehensively performed using small-signal stability analysis and time-domain simulations to ensure the validity of the models under various grid conditions. The verification is performed in a low-inertia/islanded microgrid with several forming units including changes in grid topology and high penetration of IBRs or other energy resources. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analysis and educational purpose. </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#6</u> <strong>Communication Modeling for Cyber-Physical Power Systems</span> </strong> (<span style="color: green;">available</span>) </h3>
-
-            <p>This project focuses on modeling communication in cyber-physical power systems. The models include signal monitoring, analysis, and identification of communication issues. It also covers potential cyber threats that may affect system performance. The main goal is to detect, fix, and prevent these issues to ensure reliable control and monitoring of power grids. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analyses and educational purposes. </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#7</u> <strong>Advanced Modeling of Grid-Scale Solar-Powered Electric Vehicles</span></strong> (<span style="color: red;">unavailable</span>) </h3>
-
-            <p>This project focuses on modeling grid-scale solar-powered electric vehicles (SPEVs). The mathematical differential and algebraic equations for SPEVs are developed, along with their control strategies. These strategies include solar-to-vehicle, sources-to-grid, and grid-to-sourc. Ancillary services from SPEVs for improving grid stability are also proposed. Afterward, stability tests are comprehensively investigated on the SPEV model to analyze its performance in various scenarios. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analyses and educational purposes. </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#8</u> <strong>Power Flow Solutions in Unbalanced Grid Conditions</span></strong> (<span style="color: green;">available</span>) </h3>
-
-            <p>This project addresses the development of power flow algorithms under unbalanced operating conditions, which are increasingly prevalent in modern distribution systems due to high penetration of single-phase distributed energy resources and asymmetrical loads. The mathematical framework involves solving sets of nonlinear algebraic equations derived from the unbalanced network models. The study will explore three-phase unbalanced load flow models, incorporating detailed representations of distribution transformers, voltage regulators, and line configurations. Advanced solution strategies will be proposed to enhance convergence and computational efficiency. The validated methods will be tested across various IEEE benchmarks. Once completed, the models will be integrated into our open-source <a href="https://tsurinkaew1.github.io/pgazkmitl_ts"><span style="font-weight: bold; color: black;">PGA</span><span style="font-weight: bold; color: orange;">z</span></a> tool for further analyses and educational purposes. </p>
-
-            <br>
-            <p>The requirements for this project are as follows:</p>
-            <ul>
-                <li>This project is 100% software-based</li>
-                <li>A group of 2-4 students from Electrical Engineering (individual applicants are also welcome)</li>
-                <li>Basic understanding of power system dynamics and stability</li>
-                <li>Strong analytical and problem-solving skills</li>
-                <li>Proficiency in simulation tools and programing skills such as MATLAB, Python, or equivalent platforms</li>
-            </ul>
-
-            <br>
-            <p>Expected Outputs:</p>
-            <ul>
-                <li>Complete thesis (mandatory)</li>
-                <li>A conference paper and/or a journal in a Q1-Q2 level (if applicable)</li>
-            </ul>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#9</u> <strong>To be decided ...</span></strong> </h3>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><u>Topic#10</u> <strong>To be decided ...</span></strong> </h3>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3><em>Please note that the project topics are not limited to the ones listed above. Although topics within the power system field are welcome, we encourage you to discuss your ideas with our team to evaluate the feasibility of the project.</em></h3>
-
-            <br><hr style="border: 1px solid #000; width: 100%;"/><br>
-
-            <h3>How to Apply</h3>
-            <ul>
-                <li>Send your CV and a brief statement of research interests in each topic to:</li>
-                <ul>
-                    <li>
-                        Dr. Tossaporn Surinkaew: <a href="mailto:tossaporn.su@kmitl.ac.th" style="color: #0056b3;">tossaporn.su@kmitl.ac.th</a>
-                    </li>
-                    <li>
-                        Professor Dr. Issarachai Ngamroo: <a href="mailto:issarachai.ng@kmitl.ac.th" style="color: #0056b3;">issarachai.ng@kmitl.ac.th</a>
-                    </li>
-                </ul>
-            </ul>
-            <br>
-
-            <button class="btn-close" onclick="closePopup()">Close</button>
-        </div>
-
-        <!-- Popup 1 -->
-        <div class="popup" id="popup1">
-            <h2>Academic Positions in PSDSC Research Center</h2>
-            <p>
-                We are excited to announce opportunities for motivated students to join our <strong>PSDSC</strong> Research Center for advanced research in cutting-edge areas of power system dynamics, stability, and control.
-            </p>
-            <br>
-
-            <h3>Position Details</h3>
-            <ul>
-                <li>Senior/junior project (<span style="color: green;">available</span>)</li>
-                <li>Research Assistant (<span style="color: green;">available</span>)</li>
-                <li>Full-time Master's and D.Eng./Ph.D. opportunities (<span style="color: green;">available</span>)</li>
-                <li>Part-time Master's and D.Eng./Ph.D. opportunities (<span style="color: green;">available</span>)</li>
-            </ul>
-            <br>
-
-            <h3>Research Areas</h3>
-            <ul>
-                <li>
-                    Power system dynamics, stability, and control of modern power systems and microgrids
-                </li>
-            </ul>
-            <br>
-
-            <h3>Who Should Apply?</h3>
-            <ul>
-                <li>Students or researchers passionate about </li>
-                <ul>
-                    <li>
-                        Grid stability with distributed energy resources
-                    </li>
-                    <li>
-                        Intelligent AI-based frameworks for distributed controllable resources
-                    </li>
-                    <li>
-                        Data-driven control for inverter-based resources
-                    </li>
-                    <li>
-                        Renewable energy integration
-                    </li>
-                     <li>
-                        Harmonic reduction techniques in inverter-based resources
-                    </li>
-                    <li>
-                        Monitoring and advanced control strategies for modern power systems
-                    </li>
-                    <li>
-                        Developing open-source software for analyzing dynamics and stability of modern power grids.
-                    </li>
-                </ul>
-                <li>Require background in Electrical Engineering, Power Systems, Energy Systems, or a related field</li>
-                <li>Require strong analytical and programming skills (MATLAB, Python, or equivalent)</li>
-            </ul>
-            <br>
-
-            <h3>Funds and Scholarships</h3>
-                For Master degree, Ph.D., and research assistant, you may further discuss the availability of fully-funded for tuition and living expenses (depending on position).
-            <br>
-            🔗 <a href="https://kris.kmitl.ac.th/news/research-funding/">Click here for further information on funding and scholarships [KRIS]</a>
-
-            <br>
+        <p>
             🔗 <a href="https://www.eng.kmitl.ac.th/about-us/graduate-scholarship/" target="_blank" rel="noopener noreferrer">Click here for further information on funding and scholarships [School of Engineering]</a>
+        </p>
 
-            <br>
+        <br>
+
+        <p>
             🔗 <a href="https://nriis.go.th/www/" target="_blank" rel="noopener noreferrer">Click here for further information on funding and scholarships [NRCT]</a>
-            <br>
-            <br>
+        </p>
 
-            <h3>How to Apply</h3>
-            <ul>
-                <li>Send your CV and a brief statement of research interests to:
-                    <ul>
-                        <li>
-                            Dr. Tossaporn Surinkaew: <a href="mailto:tossaporn.su@kmitl.ac.th" style="color: #0056b3;">tossaporn.su@kmitl.ac.th</a>
-                        </li>
-                        <li>
-                            Professor Dr. Issarachai Ngamroo: <a href="mailto:issarachai.ng@kmitl.ac.th" style="color: #0056b3;">issarachai.ng@kmitl.ac.th</a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
+        <br>
 
-            <br>
-            <button class="btn-close" onclick="closePopup()">Close</button>
-        </div>
+        <!-- How to Apply -->
+        <h3>How to Apply</h3>
+        <ul>
+            <li>Send your CV and a brief statement of research interests to:
+                <ul>
+                    <li>Dr. Tossaporn Surinkaew: <a href="mailto:tossaporn.su@kmitl.ac.th">tossaporn.su@kmitl.ac.th</a></li>
+                    <li>Professor Dr. Issarachai Ngamroo: <a href="mailto:issarachai.ng@kmitl.ac.th">issarachai.ng@kmitl.ac.th</a></li>
+                </ul>
+            </li>
+        </ul>
 
-        <script>
-            function showPopup(popupId) {
-                const popup = document.getElementById(popupId);
-                const overlay = document.getElementById('popup-overlay');
-                popup.style.display = 'block';
-                overlay.style.display = 'block';
-            }
+    </div>
 
-            function closePopup() {
-                const popups = document.querySelectorAll('.popup');
-                const overlay = document.getElementById('popup-overlay');
-                popups.forEach(popup => {
-                    popup.style.display = 'none';
-                });
-                overlay.style.display = 'none';
-            }
-        </script>
-    </body>
+</body>
 </html>
+
 
 
 
